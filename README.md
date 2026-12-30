@@ -17,7 +17,7 @@ Copy one line. It adds this repo as a marketplace and installs one plugin. Nothi
 
 The Claude line needs Claude Code 2.1.275 or later (`claude update`). Inside a Claude Code session, `/plugin install org-research --marketplace alectivism/organization-ai-skills` does the same. Start a new session afterwards.
 
-**Upgrading from 1.1.0 with Codex agents installed:** rerun the agent installer with `--sync` (`install-codex-agents.sh --sync`, in `org-agents-gpt/skills/subagent-delegation/scripts/`). The 1.1.0 installer could pick an older model (GPT-6 Astra over 6.2) and put `org-verifier` on the frontier tier. Details in the [org-agents-gpt README](org-agents-gpt/README.md).
+**Upgrading from 1.1.0 with Codex agents installed:** update the plugin, then rerun the agent installer with `--sync` ([the command](org-agents-gpt/README.md#install-the-codex-agents)). The 1.1.0 installer could pick an older model (GPT-6 Astra over 6.2) and put `org-verifier` on the frontier tier.
 
 ### Other ways to install
 

@@ -31,11 +31,13 @@ Both mirror the `org-agents` skills, but speak in GPT model tiers and Codex TOML
 
 ## Install the Codex agents
 
-Run the installer from the plugin's folder:
+Run the installer from the folder where Codex keeps the plugin:
 
 ```bash
-bash skills/subagent-delegation/scripts/install-codex-agents.sh
+bash "$(ls -t ~/.codex/plugins/cache/organization-ai-skills/org-agents-gpt/*/skills/subagent-delegation/scripts/install-codex-agents.sh | head -1)"
 ```
+
+Add `--sync` at the end if you are upgrading from 1.1.0.
 
 Or ask Codex to do it:
 
