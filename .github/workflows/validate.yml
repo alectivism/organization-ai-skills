@@ -1,6 +1,6 @@
 name: Validate
 
-# Every push and pull request:
+# Every pull request, and every push to main:
 #   check    scripts/validate.py: frontmatter, names, manifests, versions, files a
 #            skill names, and the scan for private content
 #   tests    the scripts' own tests, on Linux and macOS, oldest and current Python
@@ -8,6 +8,7 @@ name: Validate
 #            `npx skills`, from this commit into empty homes, and checks each one loads
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

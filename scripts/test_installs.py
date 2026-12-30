@@ -158,6 +158,9 @@ def npx(source, tmp):
 
 def main():
     args = sys.argv[1:]
+    if "-h" in args or "--help" in args:
+        print(__doc__)
+        return
     only = args.pop(args.index("--only") + 1) if "--only" in args else ""
     args = [a for a in args if a != "--only"]
     source = args[0] if args else ROOT
