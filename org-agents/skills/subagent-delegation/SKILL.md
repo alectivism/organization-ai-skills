@@ -6,43 +6,54 @@ status: ready
 
 # Subagent Delegation
 
-The session model is the expensive orchestrator: it plans, judges, and writes the final output. Gathering, reading, checking, and bulk work belong on cheaper worker subagents. On Anthropic's reported orchestrator-worker benchmark this split kept 96% of the top model's accuracy at 46% of the cost on BrowseComp; OpenAI's GPT-5.6 family is built for the same pattern.
+The session model plans, judges, and writes the final output. Gathering, reading, checking, and bulk work go to cheaper worker subagents, which also keep their search results and logs out of the conversation.
+
+How much this saves depends on the work. In [Anthropic's cost guide](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) (read 2026-12-30), Opus with Sonnet subagents cost about a third less than Opus alone at about the same score, on work larger than one context window. When the work was one dependent chain, or fit in a single context, one model at lower effort usually won.
+
+## When to delegate
+
+- The task needs 3+ web searches, document reads, or integration calls.
+- The search results, file contents, or logs would fill the conversation and be re-read on every later turn.
+- Two or more parts are independent. Spawn those workers in parallel, in one message.
+- A high-stakes send, number, or decision needs a check by someone who did not write it.
+
+## When not to
+
+- One quick lookup, or a handful of calls whose target you already know. Spawning costs more than it saves.
+- Work where each step depends on the last, or that needs the user's judgment at several points.
+- Editing text that is already in the conversation, and anything in someone's personal voice.
+- Bulk work on fewer than five items.
+- When you cannot write a clear brief. That means the task is not understood well enough to hand off.
 
 ## Start with what's installed
 
-Do not assume a named agent exists. Before spawning anything, check the active subagent or agent-type list for this session or runtime. Availability differs by platform, account, and release, so treat a role as usable only when it actually shows up there.
+Do not assume a named agent exists. Check the subagent list for this session first, and treat a role as usable only when it shows up there.
 
-- If this pack's agents are installed (`org-researcher`, `org-summarizer`, `org-bulk-worker`, `org-fact-checker`, `org-verifier`), use them by name; model and effort are pinned in each definition.
-- If they are not installed, spawn a general-purpose subagent (Claude) or the platform's smallest built-in role that fits the work (GPT-5.6: `luna-leaf` for a small bounded lookup, `terra-ingest` for a long-context read or file sweep, `sol-reviewer` for an independent adversarial check), and set the model explicitly to the equivalent tier below. Never let an ad-hoc subagent inherit the orchestrator's expensive model by default.
+- **This pack's agents are installed:** use them by name. Model, effort, and return format are set in each one.
+- **They are not** (for example, only this skill was installed): start a general-purpose subagent, set its model and effort from the table, and paste the matching return format from the end of this skill into its prompt.
 
-## The roles, and the model to pin
+## The roles
 
-Pick the column for the platform you are running on. Pin model and effort per worker; that choice is the cost policy.
-
-| Role | Claude | GPT-5.6 | Use for |
+| Role | Claude | Codex | Use for |
 |---|---|---|---|
-| `researcher` | Sonnet / medium | Luna / high | web and file research; 3+ searches or sources |
-| `summarizer` | Sonnet / low | Luna / medium | long docs, threads, transcripts into a tight brief |
-| `bulk-worker` | Haiku / low | Luna / low | repetitive, fully specified work across many items |
-| `fact-checker` | Sonnet / medium | Sol / medium | claim-by-claim check of a draft against sources it opens itself; read-only, returns a verdict, not a rewrite |
-| `verifier` | Opus / high | Sol / high | the high-stakes gate: verify drafts, numbers, and claims before sending or acting |
-| `planner` | Opus / high | Sol / high | hard planning, architecture, or reasoning (see the escalation rule below) |
+| `org-researcher` | Sonnet / medium | Sol / medium | web and file research; 3+ searches or sources |
+| `org-summarizer` | Sonnet / low | Sol / medium | long documents, threads, transcripts into a tight brief |
+| `org-bulk-worker` | Haiku / low | Luna / low | repetitive work with a decided rule, across many items |
+| `org-fact-checker` | Sonnet / medium | Sol / medium | claim-by-claim check of a draft against sources it opens itself; returns a verdict, never a rewrite |
+| `org-problem-solver` | Opus / high | Sol / high | one hard problem: a cause another worker could not find, a plan across many files, a multi-step calculation |
+| `org-verifier` | Opus / high | Sol / medium | the high-stakes gate: drafts, numbers, and claims before a send or a decision |
 
-Spawn a worker by setting its model explicitly; never let an ad-hoc subagent inherit the orchestrator's expensive model. If none of the roles fits, use a general-purpose subagent with the model set to the cheap tier (Sonnet, or Luna).
+The names are model families, so the table stays right when a new version ships. Always set the model on a subagent that has none: left unset, it usually inherits the session's model, which is the expensive one.
 
-## Delegate down by default; escalate up only when it helps
+## Down by default, up only when it helps
 
-- **Down (researcher, summarizer, bulk-worker)** is the default. The orchestrator is the pricey model; push gathering, reading, and mechanical work to the cheap tier so it bills at the worker rate and its noise stays out of your context.
-- **Up (verifier, planner)** is the exception. Only route to a model stronger than the one you are running on. If you are already the top tier (Fable or Opus on Claude, Sol on GPT-5.6), plan and reason inline. Calling a peer-strength subagent to think for you rarely adds anything and doubles the bill. The up-escalation earns its cost for orchestrators that default to Sonnet, Luna, or Terra: those get real lift from handing a hard architecture decision or a high-stakes plan to a stronger model.
-- **The verifier is the one up-escalation worth doing even from a strong orchestrator**, when the stakes are high. An independent pass with fresh context catches the errors an author shares with its own draft. Keep it read-only.
-
-## When to delegate at all
-
-- The task needs 3+ web searches, document reads, or tool and integration calls.
-- The work would fill the conversation with intermediate noise (search results, file contents, logs) that gets re-read every turn afterward. A worker burns that in a disposable context and hands back a tight brief.
-- Two or more parts are independent: spawn those workers in parallel, in one message.
-
-Handle it inline when the task is one quick lookup, needs the user's judgment at several points, or edits text already in the conversation. Spawning has fixed overhead; for tiny tasks it costs more than it saves.
+- **Down** (researcher, summarizer, bulk worker, fact checker) is the default. Sonnet does most of the work. Use Haiku only when the rule fits in the prompt and no item needs judgment.
+- **Up** (problem solver, verifier) needs a reason. Say which one applies:
+  - A cheaper worker already returned wrong, thin, or conflicting output on this task.
+  - An error would change a decision: a budget, a public recommendation, a published number.
+  - The task is one hard problem, such as an unclear cause or a multi-step calculation.
+- If the session already runs on a top model (Fable or Opus), plan and reason in the main conversation. A second model of the same strength rarely adds anything and doubles the bill. The verifier is the exception: fresh context catches the errors an author shares with its own draft.
+- If the user names a model, use it. If the user is close to a usage limit, ask before starting an Opus worker.
 
 ## Rules
 
@@ -50,25 +61,21 @@ Handle it inline when the task is one quick lookup, needs the user's judgment at
 2. One bounded task per worker. A worker that reports the job is bigger than briefed gets re-planned, not pushed harder.
 3. Give each worker exclusive ownership of the sources, paths, records, or questions it covers, so two workers never duplicate the same search or edit. Don't re-run a worker's searches yourself while waiting; spot-check the returned evidence or rerun only the narrow query needed to confirm it. Assigning the same item to a second worker is fine only when that second pass is an explicit read-only verification.
 4. Never delegate voice work (emails, messages, anything in someone's personal style). Draft that in the main conversation.
-5. Keep planning, synthesis, and final drafting on the orchestrator, unless you escalated planning up per the rule above.
+5. Keep planning, synthesis, and final drafting in the main conversation, unless you sent planning up for one of the reasons above.
 6. Two layers is the ceiling: workers do not spawn their own workers unless the middle layer genuinely compresses (a researcher fanning out per-source readers).
-7. Verify before reporting done: re-open the file, re-run the query, or send high-stakes output through the verifier.
+7. A worker's report is a claim. Before you report the work done, re-open the file, re-run the query or test, or send high-stakes output through the verifier. If no verifier is available, do one narrow second pass yourself and say what is still uncertain.
 
 ## What each worker returns
 
-Ask each worker for its contract and nothing else:
+Ask for this format and nothing else. The installed agents already use it.
 
-- **researcher** returns SUMMARY (3-5 usable bullets); FINDINGS (each with the claim, the source as a name plus link or path, and the date; conflicts shown both ways); UNVERIFIED.
-- **summarizer** returns HEADLINE (one sentence); KEY POINTS (3-7, each ending on a fact, number, name, or date); DECISIONS and ACTIONS (who, what, by when, if present); OMITTED (one line on what was left out and where it remains available).
-- **bulk-worker** returns DONE (count processed); SKIPPED (each item and why); SAMPLE (3 results to spot-check). If more than a tenth of items do not fit, stop and report instead of improvising.
-- **fact-checker** returns VERDICT (clear to send / fix first / blocked); WRONG (claim as written, what the source says, source and date); UNVERIFIED (claim, where you looked, what would settle it); RIGHT BUT MISLABELED (value correct, framing wrong); CHECKED AND CORRECT (a count). Read-only: reports the gap, never rewrites the draft.
-- **verifier** returns VERDICT (pass, fail, or pass-with-issues); ISSUES (location, what is wrong, evidence); UNVERIFIED. Read-only: never edit, send, or fix.
-- **planner** returns PLAN (ordered steps or sequence); RISKS (what could go wrong and the checkpoint that would catch it); OPEN QUESTIONS (decisions the orchestrator or user must make).
+- **Researcher:** SUMMARY (3-5 usable bullets); FINDINGS (each with the claim, the source as a name plus link or path, the date, and a label: confirmed, single source, or inferred; conflicts shown both ways); UNVERIFIED (including sources that could not be reached, and why); SEARCHED (queries and sources tried, including the ones that found nothing).
+- **Summarizer:** HEADLINE (one sentence); KEY POINTS (3-7, each ending on a fact, number, name, or date); DECISIONS / ACTIONS (who, what, by when, if present); OPEN (disagreements and unanswered questions, if present); OMITTED (what was left out or unreadable, and where it is).
+- **Bulk worker:** RULE (one sentence); DONE (count out of the total); SKIPPED (each item and why); SAMPLE (3 results to spot-check). It skips an item the rule does not cover, and stops if more than a tenth of the items do not fit.
+- **Fact checker:** VERDICT (clear to send, fix first, or blocked); WRONG (claim as written, what the source says, source and date); UNVERIFIED (claim, where it looked, what would settle it); RIGHT BUT MISLABELED (value correct, framing wrong); CHECKED AND CORRECT (a count).
+- **Problem solver:** ANSWER; WHY (steps and evidence); RULED OUT (alternatives and why each fails); CONFIDENCE (and what would change it); OPEN.
+- **Verifier:** VERDICT (pass, fail, or pass-with-issues); ISSUES (location, what is wrong, evidence); UNVERIFIED. It never edits, sends, or fixes.
 
-## On ChatGPT / Codex
+## On ChatGPT and Codex
 
-This is the Claude edition. The GPT-5.6 / Codex edition of this skill, including the installable local Codex agent templates (`org-researcher`, `org-summarizer`, `org-bulk-worker`, `org-verifier`, plus the model-tier fallbacks `luna-leaf`, `terra-ingest`, `sol-reviewer`, and `council-member` for `war-council`) and the installer script, ships in the separate `org-agents-gpt` plugin, not in this one.
-
-## Verification
-
-Re-open changed files, rerun the relevant test or query, and spot-check worker claims before reporting completion. Use a read-only verifier when stakes justify the extra cost. If no suitable verifier is available, perform a narrow inline second pass and label remaining uncertainty.
+This is the Claude edition. The Codex edition, with agent files for Codex and a script that installs them, is the separate `org-agents-gpt` plugin.

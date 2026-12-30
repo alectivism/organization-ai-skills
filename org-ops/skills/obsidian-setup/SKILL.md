@@ -17,16 +17,15 @@ because a particular company folder exists, that is a bug.
 ## Work like a pairing session, not a manual
 
 Ask one question, wait for the answer, do one step, show what happened. Do not print a
-numbered guide and walk away. This was the explicit request from the room on a
-recent all-hands call: people wanted to watch someone do it, not read instructions and fumble.
+numbered guide and walk away. People want to watch it done, not read instructions and
+fumble.
 
 Match the language they write to you in.
 
 ## Say this first, before any setup
 
-Three sentences, in this order. The first two took the CEO two separate attempts to
-absorb, and he had already tried Obsidian before. Do not skip them because they sound
-obvious.
+Three sentences, in this order. Even people who have tried Obsidian before often need the
+first two twice, so do not skip them because they sound obvious.
 
 1. **"An Obsidian vault is just a folder on your Mac. That is the whole thing."** Not a
    database, not an account, not a server. A folder with your notes in it.
@@ -45,8 +44,11 @@ nobody needs to start. If they ask about an account: **you do not need one.** Do
 **Run this before anything else**. It changes nothing and it prints the one next step:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/obsidian-setup/scripts/vault.py" check
+python3 "${CLAUDE_SKILL_DIR}/scripts/vault.py" check
 ```
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder in Claude Code. Other agents use the path
+relative to the skill folder. Later steps shorten the command to `vault.py`.
 
 It reports one of six states. Go straight to the step it names:
 
@@ -78,23 +80,22 @@ content in it.
 
 > "What do you use for notes today?"
 
-This one question did more work than anything else on the call. It routes everything
-after it, and the answers are more varied than you would guess. Real answers from
-staff: Granola, Apple Notes, Notion, Otter, Fireflies, a running Excel file, paper
-notebooks, and "nothing, I let Claude dump things somewhere and drag them around later."
+This one question decides everything after it, and the answers vary more than you would
+guess: Granola, Apple Notes, Notion, Otter, Fireflies, a running Excel file, paper
+notebooks, or nothing, with files that Claude saved wherever.
 
 **"Nothing" and "I have no system" are the most common real answers, not edge cases**.
 Do not treat that as a problem to fix before starting. It means step 2 is a brand new
 empty folder, and that is a perfectly good vault.
 
-Then route with [[import-by-tool]], which has the specific path for each of those.
+Then route with `references/import-by-tool.md`, which has the specific path for each of those.
 
 ## Step 2: pick the folder
 
 Find what they already have. This changes nothing:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/obsidian-setup/scripts/vault.py" find
+python3 "${CLAUDE_SKILL_DIR}/scripts/vault.py" find
 ```
 
 It looks in Documents, Desktop, Downloads, and every cloud mount on the machine, and
@@ -131,7 +132,7 @@ That writes a `.obsidian` directory and nothing else. No files move.
 notes in and leaving them in a heap is the correct first outcome, and structure comes
 later once they can see what they actually have.
 
-Per-tool steps are in [[import-by-tool]]. Two rules regardless of source:
+Per-tool steps are in `references/import-by-tool.md`. Two rules regardless of source:
 
 - **Import into a subfolder, never loose into the vault root**. `Imported from Apple
   Notes/` makes it obvious what came from where and trivial to undo.
@@ -156,15 +157,14 @@ Then, and nothing more than this:
 
 **Skip plugins, tags, the graph view, templates, and every published method**. All of it.
 Tags especially: folders are the system. The graph view looks impressive and nobody uses
-it. Adding any of this in the first
-session is what produced the errors and confusion on the call.
+it. Adding any of this in the first session is where errors and confusion come from.
 
 Stop here for the first session. Genuinely stop.
 
 ## Step 5, a later session: organize
 
 Only once notes are in and they have used it a bit. Full guidance in
-[[organizing-with-folders]]. The short version:
+`references/organizing-with-folders.md`. The short version:
 
 ```
 vault.py plan '<vault>'                  # proposes subfolders, changes nothing
@@ -175,25 +175,22 @@ vault.py organize '<vault>' --apply      # moves files, skips any name collision
 the plan and get a yes before applying anything.
 
 **Folders are the organizing system**. One note lives in one folder, two levels deep at
-most. There is a `tag` command and it is deliberately not in this flow: nobody in a
-room full of people asked about tags, and a structure built out of tags is hard to navigate and
-hard to hand to anyone else. If someone asks for tags,
-[[organizing-with-folders]] covers them.
+most. There is a `tag` command and it is deliberately not in this flow: beginners do not
+ask about tags, and a structure built out of tags is hard to navigate and hard to hand to
+anyone else. If someone asks for tags, `references/organizing-with-folders.md` covers them.
 
-The one structural question worth asking, because people were asked to come back with an
-answer to it: **do you want one `Projects` folder, or each project as its own top-level
+The one structural question worth asking: **do you want one `Projects` folder, or each project as its own top-level
 folder?** Either is fine. Having decided is what matters.
 
 ## When they ask why this beats what they already do
 
-They will, and the answer has to be a mechanism rather than a pitch. Two versions of this went
-unanswered on the call, so have a real answer ready. It is written out in [[faq]] under
-"What does this do that my folder of files does not." Do not answer with "it is what you
-make of it."
+They will, and the answer has to be a mechanism, not a pitch. It is written out in
+`references/faq.md`, under "What does this do that the local storage is not doing?" Do not
+answer with "it is what you make of it."
 
 ## When it goes wrong
 
-Every failure seen on that all-hands call, with its fix, is in [[faq]]. The common ones:
+Common failures and their fixes are in `references/faq.md`. The ones you will meet first:
 
 - **"It is asking whether I want a new vault or to open a folder as a vault."** Open
   folder as a vault, and pick their folder. It only asks once.
@@ -211,7 +208,7 @@ Every failure seen on that all-hands call, with its fix, is in [[faq]]. The comm
 - Do not create symlinks. They were the biggest source of breakage in the previous
   version and they are not needed.
 - Do not install a local-LLM plugin. Hours of setup, multi-minute replies.
-- Do not teach a named method. See [[what-makes-people-quit]].
+- Do not teach a named method. See `references/what-makes-people-quit.md`.
 - Do not upload or copy anyone's personal notes anywhere. The vault is on their machine.
 
 ## Reporting back

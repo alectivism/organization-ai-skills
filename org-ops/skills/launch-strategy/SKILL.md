@@ -150,6 +150,8 @@ A ready-to-fill brief also ships with this skill at `templates/project-brief.md`
 
 ## Integration with Your Tools
 
+If one of these tools is not connected, write the brief or plan as a local file, list what was not created, and say what is needed to finish it.
+
 - **Project management:** create the project in [YOUR PROJECT MANAGEMENT TOOL] using your standard launch sections (see Phase 2 above)
 - **Document storage:** upload the Project Brief to [YOUR DOCUMENT STORAGE]
 - **Team chat:** post updates in the relevant [Slack/Teams] channels; use a general/org-wide channel for major launches

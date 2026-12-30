@@ -1,6 +1,6 @@
 ---
 name: factual-accuracy
-description: Verify every specific claim against a real source before a deliverable goes out, and spawn a fact-checker subagent when the claim load is heavy. Use whenever producing or editing anything containing a statistic, percentage, dollar figure, price, date, count, attendance number, headcount, name, job title, membership or customer status, quote, restatement of what someone said in email/Slack/a meeting, chart, image, logo, or external link. Also use before any send or publish, when a template has slots that cannot be filled from known sources, when tempted to round or estimate a figure, and when asked "is this accurate", "can we say this", "where did this come from", "check this before I send", or "fact-check this". Applies to proposals, decks, one-pagers, prospect and customer email, letters, Slack replies, spreadsheets, charts, briefs, recaps, and board material. Relax only when explicitly asked for illustrative, sample, or placeholder content.
+description: "Check every specific claim against a real source before a deliverable goes out, and hand a heavy claim load to a fact-checker subagent. Use when writing or editing anything with a statistic, price, date, count, name, job title, customer status, quote, chart, or external link, before any send or publish, when a template slot has no known source, when tempted to round or estimate, and for \"is this accurate\", \"can we say this\", \"where did this come from\", or \"fact-check this\". Relax only when asked for sample or placeholder content."
 status: ready
 ---
 
@@ -51,8 +51,8 @@ draft goes anywhere. Spawn it when any of these is true:
 - The deliverable is customer-facing, prospect-facing, or otherwise external
 - Numbers were carried across from another document rather than recomputed
 
-When `org-fact-checker` is not installed, spawn a general-purpose subagent with
-its model pinned high (not the default) and paste
+When `org-fact-checker` is not installed, spawn a general-purpose subagent on
+a mid-tier model (Sonnet or Sol) and paste
 `references/fact-checker-brief.md` as its instructions: same checks, same
 return format.
 
@@ -208,9 +208,12 @@ unverified specifics look like.
 After the claims check out, write the receipt, then copy:
 
 ```bash
-python3 scripts/claim-scan.py --verified draft.md
+python3 "${CLAUDE_SKILL_DIR}/scripts/claim-scan.py" --verified draft.md
 pbcopy < draft.md
 ```
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder in Claude Code. Other agents use the path
+relative to the skill folder.
 
 Only write the receipt after actually verifying. Writing it to clear the block is
 the failure this skill exists to prevent.
@@ -218,7 +221,7 @@ the failure this skill exists to prevent.
 Inventory the claims in a file without a hook:
 
 ```bash
-python3 scripts/claim-scan.py --report draft.md
+python3 "${CLAUDE_SKILL_DIR}/scripts/claim-scan.py" --report draft.md
 ```
 
 Escape hatches, for genuinely illustrative content: `<!-- facts-checked -->` in

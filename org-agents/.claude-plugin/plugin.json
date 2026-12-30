@@ -1,7 +1,7 @@
 {
   "name": "org-agents",
-  "description": "Subagent delegation and a war-council decision panel, with five ready worker agents. Routes gathering, reading, and bulk work to cheaper models and escalates only when it helps.",
-  "version": "1.1.0",
+  "description": "Two Claude skills and six worker agents that send gathering, reading, and bulk work to cheaper models, say when not to delegate, and convene a war-council panel before a consequential decision.",
+  "version": "1.2.0",
   "author": {
     "name": "Alec Foster",
     "url": "https://github.com/alectivism"

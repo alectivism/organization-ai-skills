@@ -24,30 +24,32 @@ only when that schema advertises it.
 Apply this order:
 
 1. Use `org-researcher`, `org-summarizer`, `org-bulk-worker`, `org-fact-checker`,
-   or `org-verifier` when the runtime advertises those installed agents. Use
-   `terra-ingest` for long-context ingestion and `sol-reviewer` for an
-   adversarial read-only review when those installed agents are available.
+   `org-problem-solver`, or `org-verifier` when the runtime advertises those
+   installed agents. Use `terra-ingest` for long-context ingestion and
+   `sol-reviewer` for an adversarial read-only review when available.
 2. Choose the specialist by task, not by model preference:
-   - `org-researcher` is the default for multi-source and source-constrained
-     research.
-   - `org-summarizer` is the default for faithful compression of long notes,
+   - `org-researcher`: default for multi-source and source-constrained research.
+   - `org-summarizer`: default for faithful compression of long notes,
      documents, threads, or transcripts.
-   - `org-bulk-worker` is the default fast-tier route for high-volume, bounded,
-     low-judgment work.
-   - `org-fact-checker` is for a claim-by-claim check of a draft against
-     sources it opens itself; read-only, returns a verdict, not a rewrite.
-   - `terra-ingest` is for large source sets or broad file/repository sweeps
-     that need sustained context.
-   - `org-verifier` and `sol-reviewer` are for independent, read-only checks.
+   - `org-bulk-worker`: fast-tier route for high-volume, bounded work whose rule
+     is already decided.
+   - `org-fact-checker`: claim-by-claim check of a draft against sources it
+     opens itself; read-only, returns a verdict, not a rewrite.
+   - `terra-ingest`: large source sets or broad file/repository sweeps that need
+     sustained context.
+   - `org-problem-solver`: one hard problem at high effort. Use it only when
+     another worker already returned wrong or thin output, an error would change
+     a decision (a budget, a public recommendation, a published number), or the
+     task is an unclear cause, a plan across many files, or a multi-step
+     calculation.
+   - `org-verifier`: independent, read-only check before an important send.
+   - `sol-reviewer`: adversarial review on the most expensive tier. Once per
+     item, for a verdict that matters.
 3. Otherwise choose the smallest advertised built-in role that fits the work.
    Common examples include:
    - `luna-leaf`: one small, sharply bounded lookup or mechanical leaf task
      on the fast tier. Describe its model and effort only as the runtime
      advertises them.
-   - `terra-ingest`: long-context reading, many files, or a source sweep that
-     must remain coherent.
-   - `sol-reviewer`: independent, read-only verification when the stakes
-     justify a stronger second pass.
    - `ops-executor`: three or more integration operations when that role is
      advertised and the user has authorized those operations.
 4. Use an explicit `model` or reasoning override only when the active tool
@@ -70,8 +72,10 @@ Delegate when at least one condition applies:
   send, published number, or difficult-to-reverse decision.
 
 Handle the task inline when it is one quick lookup, requires the user's judgment
-at several points, or edits text already in the conversation. Keep emails,
-messages, public-facing prose, and other voice work in the main context.
+at several points, edits text already in the conversation, is bulk work on fewer
+than five items, or is a chain where each step depends on the last. Keep emails,
+messages, public-facing prose, and other voice work in the main context. If you
+cannot write a clear brief, the task is not understood well enough to hand off.
 Spawning has fixed overhead and every worker consumes tokens.
 
 ## Assign work without duplication
@@ -103,23 +107,27 @@ Use the contract that matches the job.
 **Researcher**
 
 - `SUMMARY`: 3-5 usable bullets.
-- `FINDINGS`: each claim with source name, link or path, and date; show
-  conflicting evidence both ways.
-- `UNVERIFIED`: anything not confirmed.
+- `FINDINGS`: each claim with source name, link or path, date, and a label
+  (confirmed, single source, or inferred); show conflicting evidence both ways.
+- `UNVERIFIED`: anything not confirmed, and any source that could not be reached.
+- `SEARCHED`: queries and sources tried, including the ones that found nothing.
 
 **Summarizer**
 
 - `HEADLINE`: one sentence.
 - `KEY POINTS`: 3-7 concrete bullets.
 - `DECISIONS / ACTIONS`: who, what, and by when, only when present.
-- `OMITTED`: what was excluded and where it remains available.
+- `OPEN`: disagreements and unanswered questions, only when present.
+- `OMITTED`: what was excluded or unreadable, and where it remains available.
 
 **Bulk worker**
 
-- `DONE`: count processed.
+- `RULE`: the rule applied, in one sentence.
+- `DONE`: count processed, out of the total.
 - `SKIPPED`: each skipped item and reason.
 - `SAMPLE`: three processed results to spot-check.
-- Stop instead of improvising when more than 10 percent of items do not fit.
+- Skip an item the rule does not cover. Stop instead of improvising when more
+  than 10 percent of items do not fit.
 
 **Fact checker**
 
@@ -129,6 +137,14 @@ Use the contract that matches the job.
 - `RIGHT BUT MISLABELED`: value correct, framing wrong.
 - `CHECKED AND CORRECT`: a count.
 - Read-only: reports the gap, never rewrites the draft.
+
+**Problem solver**
+
+- `ANSWER`: the conclusion in one to three sentences.
+- `WHY`: checkable steps and evidence.
+- `RULED OUT`: alternatives checked and why each fails.
+- `CONFIDENCE`: high, medium, or low, and what would change it.
+- `OPEN`: what remains unsettled and what would settle it.
 
 **Verifier**
 
@@ -144,20 +160,34 @@ user or `.codex/agents/` for a trusted project. Hosted ChatGPT Work does not
 have a documented mechanism for importing or persisting these local TOML
 files.
 
-This skill includes nine Codex templates under `assets/codex-agents/` and a
-safe, non-overwriting installer at `scripts/install-codex-agents.sh`. Run the
-installer only when the user explicitly asks to install the local agents. The
-templates are tier-tagged and the installer pins the current model for each
-tier from Codex's catalog at install time: frontier (newest Astra) for
-verification and adversarial review, standard (newest Sol, the workhorse) for
-research, summarization, fact-checking, ingestion, and council members, fast
-(newest Luna) for bulk and leaf work. All at medium effort except bulk work at
-low. Rerun with `--sync` after a new GPT release. They remain separate from the
-runtime-aware Work-mode fallback above.
+This skill includes ten Codex templates under `assets/codex-agents/` and a safe
+installer that never overwrites a file:
+
+```bash
+bash "${CLAUDE_SKILL_DIR}/scripts/install-codex-agents.sh"
+```
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder. Codex does not fill it in, so use
+the path relative to the skill folder. Run the installer only when the user asks
+for the local agents.
+
+The templates are tagged by tier, and the installer pins the current model for
+each tier from Codex's catalog:
+
+- **Frontier** (newest Astra): `sol-reviewer`. Its credits cost four times Sol's
+  (OpenAI's Codex pricing page, read 2026-12-30).
+- **Standard** (newest Sol, the everyday workhorse): verification, research,
+  summaries, fact checks, ingestion, council members, and hard problems.
+- **Fast** (newest Luna): `org-bulk-worker` and `luna-leaf`.
+
+All run at medium effort except bulk work at low and the problem solver at high.
+Rerun with `--sync` after a new GPT release. The names `sol-reviewer` and
+`terra-ingest` date from an earlier model line-up; the tag decides the model, not
+the name.
 
 ## Verification
 
-Re-open changed files, rerun the relevant test or query, and spot-check worker
-claims before reporting completion. Use a read-only verifier when stakes
+A worker's report is a claim. Re-open changed files, rerun the relevant test or
+query, and spot-check worker claims before reporting completion. Use a read-only verifier when stakes
 justify the extra cost. If no suitable verifier is available, perform a narrow
 inline second pass and label remaining uncertainty.

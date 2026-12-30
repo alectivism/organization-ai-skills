@@ -1,18 +1,13 @@
 <!-- no-lint -->
-# FAQ, from the questions actually asked
+# FAQ, from questions people ask
 
-Every question in this file was asked out loud by staff on a recent all-hands
-call, in their words. Where the answer given on the call was weak or missing, that is
-noted and a real answer is written out. Use these answers; they are the ones people
-needed and did not always get.
+These are the questions beginners ask, in the words they use. Use these answers.
 
 ---
 
 ## "Where is this vault actually stored?"
 
-Asked by one attendee, who added that their "security brain clicks in."
-
-A folder on their own Mac. That is all a vault is. Nobody at the org can see it, there is no
+A folder on their own Mac. That is all a vault is. Nobody else can see it, there is no
 admin view, and nothing is uploaded anywhere by Obsidian.
 
 If they put that folder inside iCloud Drive, OneDrive, or Dropbox, then it syncs the way
@@ -26,8 +21,7 @@ Obsidian sells its own sync service. Nobody needs it to start.
 
 ## "What does this do that the local storage is not doing?"
 
-Asked by one attendee. The CEO called it the question underlying everything, and
-**it never got a real answer on the call.** Do not repeat that. The answer:
+This is the question under all the others, so give it a real answer.
 
 Nothing, if all they want is somewhere to put files. A vault *is* a folder of files.
 Obsidian adds four specific things on top of that folder:
@@ -47,8 +41,6 @@ off at a few hundred. Say that rather than overselling.
 
 ## "What does this replace that I'm already using?"
 
-Asked by one attendee. Also never answered on the call.
-
 Usually nothing, and that is the honest answer. It is not a replacement for Granola,
 which records meetings, or for Asana, which tracks tasks, or for Excel, which holds the
 opportunity pipeline. Those keep doing their jobs.
@@ -63,8 +55,6 @@ If someone already has a system that works, the correct advice is to leave it al
 
 ## "Is Obsidian a level up from that, that then is conversational with you?"
 
-Asked by one attendee.
-
 No. Obsidian by itself is not conversational at all. It is a window onto a folder of
 text files.
 
@@ -75,8 +65,7 @@ question matters so much.
 
 ## "I can't connect Claude to Obsidian. Has anyone managed that?"
 
-Asked by one attendee, and the confusion that took longest to clear on the whole call.
-They needed two passes.
+This confusion takes the longest to clear up. Expect to explain it twice.
 
 **There is nothing to connect.** No connector, no MCP, no integration, no plugin. Both
 programs read files from the same folder on the disk.
@@ -87,15 +76,12 @@ Make it concrete rather than explaining it twice:
 > your Obsidian vault. Write a note in Obsidian, then ask Claude about it. It can read
 > it, because it is the same folder."
 
-Claude Cowork (or an equivalent AI agent) can also watch several folders at once, which was news to people and
-landed well. The vault and a working project folder do not have to be the same folder.
+Claude Cowork (or an equivalent AI agent) can also watch several folders at
+once, which is news to most people. The vault and a working project folder do not have to be the same folder.
 
 ---
 
 ## "Does everybody even know what an Obsidian vault is?"
-
-Asked by one attendee, polling the room. Several people said no, including someone who
-had looked it up mid-call and someone for whom English is a second language.
 
 Assume the answer is no. Start from "it is a folder" every time, in plain words, and
 avoid: vault, PKM, second brain, frontmatter, YAML, wikilink, graph. Say folder, note,
@@ -105,9 +91,7 @@ search, link.
 
 ## "Does this make us more efficient on token usage, or jack it up because it's looking through our vault every time?"
 
-Asked by one attendee. Answered vaguely on the call.
-
-A better answer: Claude does not read the whole vault. It searches for the files that
+Claude does not read the whole vault. It searches for the files that
 match, then reads those. So cost scales with what it opens, not with vault size. Reading
 local markdown is cheaper and faster than calling out to a hosted tool for the same
 content.
@@ -122,14 +106,11 @@ than a few enormous ones.
 
 **No.** Download and use it. No account.
 
-This was asked on the call, answered with uncertainty, then corrected by another
-attendee. Get it right the first time.
-
 ---
 
 ## "Which one do I download? Some of these say they aren't for Mac."
 
-Asked by two attendees separately. There are lookalikes in search results.
+There are lookalikes in search results. The right one is:
 
 `obsidian.md`, the desktop app, macOS. Not a browser tab, not an App Store lookalike.
 Free.
@@ -137,8 +118,6 @@ Free.
 ---
 
 ## "Is there an instruction guide? It's asking whether I want a new vault or to open a folder as a vault."
-
-Asked by one attendee, the most useful bug report of the call.
 
 **Open folder as a vault**, then pick their folder. "Create new vault" is for starting
 empty, which is only right if they have no notes anywhere. It asks once.
@@ -149,7 +128,7 @@ Skip the Obsidian Sync prompt. That is the paid service and it is not needed.
 
 ## "It says it doesn't have something in a certain folder named a certain way. Is it set up to read very specific locations and file names?"
 
-Asked by the same attendee. It was, and that was the bug this skill was rewritten to remove.
+An early version of this skill was, and that was a bug.
 
 Nothing in the current version needs a particular folder name, path, cloud mount, or
 company folder. If a message like this still appears, the machine has an old copy of the
@@ -159,16 +138,12 @@ skill. Nothing here should ever ask anyone to put their notes in a company folde
 
 ## "I typed the skill and it gave me more errors than I can imagine."
 
-One attendee, running the previous version.
-
 Run `vault.py check` and read what it reports rather than guessing. It changes nothing
 and prints exactly what is and is not set up.
 
 ---
 
 ## "It started configuring and talking to me in Portuguese by itself."
-
-Reported on the call.
 
 Match the language the person is writing in and say so plainly. If someone
 prefers Portuguese or Spanish, run the whole session in it, including the folder names
@@ -178,7 +153,7 @@ if they want.
 
 ## "Instead of going off and doing it on our own, could I watch you work with somebody?"
 
-One attendee. Worth honoring rather than answering.
+Say yes, and do it that way.
 
 Do not hand over a numbered guide. Ask one question, wait, do one step, show the result.
 People who wanted to watch a build will follow a conversation and will abandon a manual.
@@ -186,8 +161,6 @@ People who wanted to watch a build will follow a conversation and will abandon a
 ---
 
 ## "Lots of people work on the same document at the same time. How does that work if there's a source of truth?"
-
-One attendee, framed as a logistics question about board documents.
 
 A personal vault is not for live collaborative editing, and Obsidian is bad at it.
 Documents several people revise at once belong in Word or Google Docs.
@@ -199,12 +172,10 @@ after they stop changing.
 
 ## "Is this an intranet?"
 
-One attendee's framing, which the CEO then picked up.
-
 Not for this skill. What this sets up is one person's own notes on their own machine. A
-shared company knowledge base is a separate thing and does not exist yet. If someone
-asks about it, say that plainly rather than blurring the two, because blurring them is
-what confused the room.
+shared company knowledge base is a separate thing. If someone
+asks about it, say that plainly and keep the two apart, because mixing them up confuses
+people.
 
 ---
 

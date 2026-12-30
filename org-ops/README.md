@@ -1,8 +1,17 @@
 # org-ops
 
 Operations: tracked work, documents, launches, automations, notes, and the path for
-fixing a skill that is wrong. For Claude and ChatGPT/Codex. Part of
+fixing a skill that is wrong. For Claude, ChatGPT, and Codex. Part of
 [organization-ai-skills](https://github.com/alectivism/organization-ai-skills).
+
+## Install
+
+```bash
+# Claude Code 2.1.275 or later
+claude plugin install org-ops --marketplace alectivism/organization-ai-skills
+# Codex
+codex plugin marketplace add alectivism/organization-ai-skills && codex plugin add org-ops@organization-ai-skills
+```
 
 ## Skills (7)
 
@@ -30,8 +39,8 @@ channel. All six work unfilled and fall back to generic behavior; they get much 
 once filled. `obsidian-setup` needs nothing: it is about someone's own notes, not the org.
 
 One bracket convention in `zapier-workflow-builder` is not a fill-in slot. In a Zap
-*title*, `[MARKETING]`, `[OPS]`, `[DAILY]` and friends are the naming convention itself
-and belong literally in the name. The `[YOUR ORG]`, `[Department A]` and `[Sub-area]`
+*title*, `[MARKETING]`, `[OPS]`, `[DAILY]`, and similar tags are the naming convention itself
+and belong literally in the name. The `[YOUR ORG]`, `[Department A]`, and `[Sub-area]`
 entries in the folder tree are real slots. Replace those.
 
 ## Scripts
@@ -48,9 +57,9 @@ unless `SKILL_PROPOSAL_DIR` says otherwise.
 
 ## Related plugins
 
-- **org-meetings** — turn a commitment or action item into an `asana-task`
-- **org-content** — `factual-accuracy` before a launch asset ships
-- **org-agents** — `org-bulk-worker` for a repetitive update across many tasks or files
+- **org-meetings**: turn a commitment or action item into an `asana-task`
+- **org-content**: `factual-accuracy` before a launch asset ships
+- **org-agents**: `org-bulk-worker` for a repetitive update across many tasks or files
 
 ## License
 

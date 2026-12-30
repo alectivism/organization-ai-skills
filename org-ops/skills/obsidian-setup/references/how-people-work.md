@@ -1,7 +1,7 @@
 <!-- no-lint -->
 # How people actually work in Obsidian
 
-There is no org-approved method, and imposing one is how this gets abandoned in a
+There is no approved method, and imposing one is how this gets abandoned in a
 fortnight. Ask which of these sounds like them, set that up, and stop.
 
 Most people are the third one. That is fine and it is not a lesser answer.
@@ -90,9 +90,9 @@ something lives, tags for a state that cuts across folders, like `#waiting` or
 ## Their vault is theirs
 
 Worth saying explicitly, because people assume otherwise when a work tool touches their
-machine. The vault is local. It is not synced to the org, nobody else reads it, and there is
+machine. The vault is local. It is not synced anywhere, nobody else reads it, and there is
 no admin view of it. Personal notes in there are their business.
 
 Nothing travels. There is no company vault to publish into and no step in this skill
 that copies their notes anywhere. If a request starts to sound like moving personal notes
-into a shared company location, that is the wrong shape. See [[import-by-tool]].
+into a shared company location, that is the wrong shape. See `import-by-tool.md`.

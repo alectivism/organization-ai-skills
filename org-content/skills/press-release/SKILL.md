@@ -110,11 +110,13 @@ For media inquiries:
 
 ## Terms to Avoid
 
-Prefer running this against the `personal-writing-style` skill's linter, which mechanically enforces an avoid list plus empty intensifiers and AI tells this file doesn't repeat:
+Run the linter in the `personal-writing-style` skill beside this one. It checks an avoid list, empty intensifiers, and other signs of AI writing:
 
 ```
-python3 <path-to-personal-writing-style-skill>/scripts/lint.py <draft-file>
+python3 "${CLAUDE_SKILL_DIR}/../personal-writing-style/scripts/lint.py" <draft-file>
 ```
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder in Claude Code; other agents use the path relative to the skill folder. If the linter is missing or fails, say so and check the draft by hand. Do not call a draft clean when the check did not run.
 
 **Defaults (if no linter is available):** Unlock, Unleash, Synergy, Uncover, Furthermore, Leverage (as verb), Landscape, Delve, Prowess, Realm, Unearth, Tapestry, Crucial, Critical, Pivotal, Revolutionary, Lifeblood, Treasure trove, Dive into, Game-changing, Cutting edge, Empower (as cliché), "Not only [...], but also", Paradigm shift, Best-in-class, Seamless.
 

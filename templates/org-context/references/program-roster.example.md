@@ -16,7 +16,7 @@ quotes the stale one.
 | **Tool** | A diagnostic, assessment, benchmark, or framework | Uses it, self-serve or facilitated |
 | **Report** | Published findings | Reads it, no participation |
 
-## [Division/Think-Tank/Practice Area 1]
+## [Division / Practice Area 1]
 
 | Program | Kind | Headline | Partner | Cost | Status |
 |---|---|---|---|---|---|
@@ -32,6 +32,6 @@ quotes the stale one.
 - **The ask:** [what participation requires of the other side]
 - [Link to public page, if any]
 
-## [Division/Think-Tank/Practice Area 2]
+## [Division / Practice Area 2]
 
 [Repeat the table and per-program detail pattern above.]

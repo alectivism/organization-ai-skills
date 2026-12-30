@@ -26,6 +26,8 @@ Ask one question if the offering is missing. Everything else can start from defa
 | 4. Backup and color | LinkedIn MCP (`search_companies`, `get_company_posts`, `get_person_profile`) or Apify LinkedIn scrapers — see the `linkedin-scrape` skill for which to use | Recent posts, job changes, and hiring that the enrichment tool does not surface. Use only when steps 2 and 3 leave a gap, and never to build a person profile beyond title, role, and public posts. For anything not covered by LinkedIn or the CRM, follow `search-and-scrape` for which search or fetch tool to use. |
 | 5. Context your organization already holds | Your org's own research or resource catalog, if you have one, plus `org-context` | A study the prospect's industry appears in, an event they attended, a peer company that is already a customer. These are the best conversation starters. |
 
+If the CRM check cannot run, mark the company's status "unverified" and keep it out of the ranked list until it does. A lapsed or current customer pitched as a stranger is the most embarrassing way to be wrong.
+
 Enrichment calls that consume credits often report an estimated cost; surface it before running a batch and stop if it is more than the person expects.
 
 ## Scoring

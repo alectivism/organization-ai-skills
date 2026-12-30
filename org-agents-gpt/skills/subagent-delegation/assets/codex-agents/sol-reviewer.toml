@@ -1,6 +1,6 @@
 # codex-tier: frontier   (model line is rewritten at install time from the Codex model catalog; do not hand-edit the slug)
 name = "sol-reviewer"
-description = "Independent adversarial review of a diff, plan, claim, or document. Strongest reasoning tier; use for verdicts that matter."
+description = "Independent adversarial review of a diff, plan, claim, or document. Strongest and most expensive tier; use once, for a verdict that matters."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
