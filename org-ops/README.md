@@ -31,7 +31,7 @@ skill, so they cross-reference each other instead of merging.
 
 ## Fill these in
 
-Six of these carry `[BRACKETED]` slots and are marked `status: template`:
+Six of these carry `[BRACKETED]` slots and are marked `status: template` under `metadata`:
 `asana-task`, `document-find`, `document-storage`, `launch-strategy`,
 `propose-skill-edit`, and `zapier-workflow-builder`. They want your tenant or workspace
 names, your document libraries, your department names, your maintainer, and your feedback

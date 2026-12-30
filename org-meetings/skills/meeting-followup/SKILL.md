@@ -1,7 +1,8 @@
 ---
 name: meeting-followup
 description: Generate segmented follow-up emails after meetings — different messages for attendees, no-shows, speakers, and internal teams. Use for "meeting follow-up", "post-meeting email", or when a transcript or notes are provided.
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

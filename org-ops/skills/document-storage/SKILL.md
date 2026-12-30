@@ -1,7 +1,8 @@
 ---
 name: document-storage
 description: "Read, edit, upload, and locally sync documents in your organization's SharePoint/OneDrive or Google Drive. Use for 'update the file on [platform]', 'save this to [platform]', 'edit this document in place', or when someone asks to set up local access to a site or shared drive. For just locating a document, use document-find instead."
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

@@ -1,7 +1,7 @@
 {
   "name": "org-content",
   "description": "Drafting for blog, social, press, case studies, email, events, and content strategy, with audience personas, a personal-voice linter for AI tells, and a factual-accuracy gate with a claim scanner.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Alec Foster",
     "url": "https://github.com/alectivism"

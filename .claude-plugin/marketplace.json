@@ -6,13 +6,13 @@
     "url": "https://github.com/alectivism"
   },
   "metadata": {
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
       "name": "org-research",
       "description": "Cited web research, the right search or fetch tool for each job, LinkedIn and Reddit lookups, and ranked prospect lists that stay read-only against your CRM.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./org-research",
       "author": {
         "name": "Alec Foster",
@@ -22,7 +22,7 @@
     {
       "name": "org-agents",
       "description": "Two Claude skills and six worker agents that send gathering, reading, and bulk work to cheaper models, say when not to delegate, and convene a war-council panel before a consequential decision.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./org-agents",
       "author": {
         "name": "Alec Foster",
@@ -32,7 +32,7 @@
     {
       "name": "org-content",
       "description": "Drafting for blog, social, press, case studies, email, events, and content strategy, with audience personas, a personal-voice linter for AI tells, and a factual-accuracy gate with a claim scanner.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./org-content",
       "author": {
         "name": "Alec Foster",
@@ -42,7 +42,7 @@
     {
       "name": "org-meetings",
       "description": "Daily and weekly triage, prep for a specific meeting, meeting write-ups, Slack summaries, and a ledger that tracks what you promised across meetings over time.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./org-meetings",
       "author": {
         "name": "Alec Foster",
@@ -52,7 +52,7 @@
     {
       "name": "org-ops",
       "description": "Asana tasks, document search and storage, launch planning, Zapier workflows, Obsidian vault setup, and the path for staff to propose a fix to a skill.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./org-ops",
       "author": {
         "name": "Alec Foster",
@@ -62,7 +62,7 @@
     {
       "name": "org-build",
       "description": "Interface rules that keep a page from looking machine-made, with a fresh-eyes critic, and a generator for a project skill that runs your app and saves proof that it works.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./org-build",
       "author": {
         "name": "Alec Foster",

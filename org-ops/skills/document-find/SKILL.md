@@ -1,7 +1,8 @@
 ---
 name: document-find
 description: Find documents in your organization's document storage — SharePoint, Google Drive, Notion, or other knowledge bases. Use for "find the document", "where is the file", "find on [storage platform]", "look up the [document type]".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

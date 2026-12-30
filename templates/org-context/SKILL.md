@@ -1,7 +1,8 @@
 ---
 name: org-context
 description: Organizational context reference — structure, teams, programs, events, research, membership/customers, document storage, chat, and tools. Use when referencing staff, departments, initiatives, or internal resources. Populate this before using any other skill that references organization-specific information.
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you. Until filled in, other skills that would normally read this file fall back to generic, organization-neutral defaults instead of failing.

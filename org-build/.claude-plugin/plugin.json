@@ -1,7 +1,7 @@
 {
   "name": "org-build",
   "description": "Interface rules that keep a page from looking machine-made, with a fresh-eyes critic, and a generator for a project skill that runs your app and saves proof that it works.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Alec Foster",
     "url": "https://github.com/alectivism"

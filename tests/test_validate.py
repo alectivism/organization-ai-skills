@@ -50,6 +50,18 @@ class Validate(unittest.TestCase):
         for ref in ("scripts/paint.py", "references/nope.md", "../../README.md"):
             self.assertIn(f"{skill} -> {ref}", out)
 
+    def test_frontmatter_keys_an_upload_accepts(self):
+        path = os.path.join(self.repo, "org-build/skills/ui-design/SKILL.md")
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        for old, new, why in [("metadata:\n  status: ready", "status: ready", "'status' is not allowed"),
+                              ("description: ", "description: <b> ", "ANGLE BRACKETS")]:
+            with self.subTest(why):
+                self.assertIn(old, text)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(text.replace(old, new, 1))
+                self.assertFinds(why)
+
     def test_plugin_root_does_not_work_for_a_skill_installed_alone(self):
         self.add("org-build/skills/ui-design/SKILL.md", "\n${CLAUDE_PLUGIN_ROOT}/x\n")
         self.assertFinds("CLAUDE_PLUGIN_ROOT")

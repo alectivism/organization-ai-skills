@@ -1,7 +1,8 @@
 ---
 name: reddit-scrape
 description: Find and read Reddit posts and comments by post, subreddit, user, or keyword. Uses public web results when they are enough, then the Tavily connector for quick reads, or Apify for full comment trees, votes, and listings. Use for "search Reddit", "get this Reddit post", "Reddit comments on", "what are people saying in r/", "browse Reddit".
-status: ready
+metadata:
+  status: ready
 allowed-tools:
   - mcp__claude_ai_Tavily__*
   - mcp__tavily__*

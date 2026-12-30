@@ -1,7 +1,8 @@
 ---
 name: weekly-agenda
 description: Sweep the past week across meetings, email, and chat, then force-rank the 5 to 10 topics a leadership team actually needs to discuss. Use when asked to prep for a leadership or team meeting, build an agenda, work out what to raise, or "prep me for Monday". Adapts to whichever meeting, mail, and chat tools are connected. For a personal inbox and calendar triage rather than a team agenda, use daily-briefing instead.
-status: ready
+metadata:
+  status: ready
 ---
 
 # Weekly Agenda

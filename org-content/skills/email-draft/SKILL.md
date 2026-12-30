@@ -1,7 +1,8 @@
 ---
 name: email-draft
 description: Draft emails in your organization's brand voice. Use for "write an email", "draft a message", "reply to", "follow up with". Applies organization-appropriate tone by audience type.
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

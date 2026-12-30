@@ -1,6 +1,7 @@
 ---
 name: obsidian-setup
-status: ready
+metadata:
+  status: ready
 description: Help someone turn the notes they already have into an Obsidian vault, then organize it. Use when someone says they want to set up Obsidian, asks what a vault is, asks how to get their Apple Notes or Granola or Evernote or Notion notes into one place, wants their notes organized into folders or tagged, asks whether Obsidian and Claude Cowork can use the same folder, or is stuck partway through setting Obsidian up.
 allowed-tools:
   - Read

@@ -1,7 +1,8 @@
 ---
 name: subagent-delegation
 description: "MANDATORY before starting any multi-part task, spawning any subagent, doing 3+ searches or tool calls, reading or summarizing long material, bulk-processing items, or independently checking important claims. Inspect the active subagent types first, route bounded work to the cheapest advertised suitable worker, prevent duplicate work, and keep synthesis in the main conversation."
-status: ready
+metadata:
+  status: ready
 ---
 
 # Subagent Delegation

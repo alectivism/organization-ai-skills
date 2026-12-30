@@ -1,7 +1,8 @@
 ---
 name: lead-research
 description: "Research and qualify prospective customers, partners, or members and the people to contact there, using your CRM and an enrichment tool first and LinkedIn or Apify scrapers as backup. Use for 'find prospects like', 'qualify this company', 'who should we talk to at', 'build a target list', or 'research this lead before I call'."
-status: ready
+metadata:
+  status: ready
 ---
 
 # Lead research
