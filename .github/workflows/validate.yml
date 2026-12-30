@@ -1,11 +1,11 @@
 name: Validate
 
-# Runs scripts/validate.py on every push and pull request, so a broken install
-# or leaked org-specific content fails loudly instead of waiting for someone to
-# remember the check. It guards: strict-YAML frontmatter, name vs folder,
-# status vs [BRACKETED] callout, the agents/-folder and .codex-plugin import
-# breakers, manifests vs plugin dirs, stale MANIFEST.json checksums, and the
-# org-leak and real-email scan.
+# Every push and pull request:
+#   check    scripts/validate.py: frontmatter, names, manifests, versions, files a
+#            skill names, and the scan for private content
+#   tests    the scripts' own tests, on Linux and macOS, oldest and current Python
+#   install  installs every plugin with Claude Code and Codex, and every skill with
+#            `npx skills`, from this commit into empty homes, and checks each one loads
 on:
   push:
   pull_request:
@@ -15,16 +15,45 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
         with:
-          python-version: "3.12"
+          python-version: '3.12'
       # PyYAML is the strict parser validate.py checks frontmatter with: the
       # same failure a lenient parser would hide is what breaks an install.
-      - run: pip install pyyaml
-      - name: Validate skills, manifests, and leak scan
-        run: python3 scripts/validate.py
+      - run: python3 -m pip install --quiet pyyaml
+      - run: python3 scripts/validate.py
+      - run: git ls-files '*.sh' | xargs shellcheck --severity=warning
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: '3.9' }
+          - { os: macos-latest, python: '3.12' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m pip install --quiet pyyaml
+      - run: python3 -m unittest discover tests
+
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install --global --no-fund --no-audit @anthropic-ai/claude-code @openai/codex
+      - run: python3 scripts/test_installs.py
+      - run: claude plugin validate .
