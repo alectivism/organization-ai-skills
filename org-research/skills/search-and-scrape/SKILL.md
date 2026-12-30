@@ -1,7 +1,8 @@
 ---
 name: search-and-scrape
 description: Use before any web search, lookup, or page fetch to pick the right tool instead of defaulting to one. Starts with the built-in search and fetch, then picks a connector for the gap that is left, such as Jina Reader, parallel-search, Exa, Perplexity, Tavily, or Firecrawl. Sends LinkedIn and Reddit work to linkedin-scrape and reddit-scrape. Use for "search", "look up", "find out", "scrape", "fetch this page", "get this article".
-status: ready
+metadata:
+  status: ready
 ---
 
 # Search and scrape

@@ -1,7 +1,8 @@
 ---
 name: slack-summary
 description: Summarize Slack channel activity — decisions, action items, key discussions. Use for "summarize Slack", "Slack recap", "catch me up on [channel]", or "what did I miss in Slack".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

@@ -1,7 +1,8 @@
 ---
 name: research
 description: Web research with structured findings and source citations. Use when asked to "research", "investigate", "look into", "find out about", or gather background on any topic. Returns findings organized into key points, analysis, and sourced references.
-status: ready
+metadata:
+  status: ready
 ---
 
 # Research Skill

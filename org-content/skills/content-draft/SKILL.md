@@ -1,7 +1,8 @@
 ---
 name: content-draft
 description: Draft marketing and communications content in your organization's brand voice — blog posts, newsletter articles, thought leadership, web copy, one-pagers. Use for "write a blog post", "draft an article", "write copy for", "create content about".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

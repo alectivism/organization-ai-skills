@@ -1,7 +1,8 @@
 ---
 name: briefing-prep
 description: Prepare structured meeting briefs — attendee research, relationship context, agenda, and talking points. Use for "prep me for a meeting", "brief me on", "meeting prep for", or "I have a call with".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

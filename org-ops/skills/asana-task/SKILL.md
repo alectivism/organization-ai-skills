@@ -1,7 +1,8 @@
 ---
 name: asana-task
 description: Create, update, or manage Asana tasks and projects. Use for "add to Asana", "create a task", "assign to [name]", "update the Asana task", or "check Asana for".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

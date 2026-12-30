@@ -1,7 +1,8 @@
 ---
 name: propose-skill-edit
 description: "Turn a staff member's feedback about a skill into a reviewable proposal with a real patch attached, and submit it to the maintainer. Use whenever someone says a skill is wrong, out of date, missing something, or gave a bad answer; when they say 'this should say X instead', 'that's not right anymore', 'can you fix the skill', 'who maintains this', or 'how do I suggest a change'; and when a mistake in a skill, agent, or reference file is found while doing other work. Also use on the maintainer side to list pending proposals and apply them. Covers the skills and agents in your org's fork of this pack."
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

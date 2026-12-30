@@ -1,7 +1,7 @@
 {
   "name": "org-agents",
   "description": "Two Claude skills and six worker agents that send gathering, reading, and bulk work to cheaper models, say when not to delegate, and convene a war-council panel before a consequential decision.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Alec Foster",
     "url": "https://github.com/alectivism"

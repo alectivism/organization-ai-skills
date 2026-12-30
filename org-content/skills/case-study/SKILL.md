@@ -1,7 +1,8 @@
 ---
 name: case-study
 description: Write case studies from program results, client/member experiences, or initiative outcomes. Use for "write a case study", "document this result", "success story about", or "case study from this experiment".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

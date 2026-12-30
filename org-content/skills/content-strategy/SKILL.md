@@ -1,7 +1,8 @@
 ---
 name: content-strategy
 description: Strategic content planning — editorial calendars, content pillars, distribution, audience targeting. Use for "content strategy", "editorial calendar", "content plan", or "what should we publish". For drafting individual pieces, use the content-draft skill.
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

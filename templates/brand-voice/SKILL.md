@@ -1,7 +1,8 @@
 ---
 name: brand-voice
 description: Brand and communications reference — naming rules, colors, fonts, tone, logo usage, brand messaging, and document formatting standards. Use when creating branded content, Word docs, presentations, or any externally-facing materials.
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you. Until filled in, other skills that would normally read this file fall back to generic, brand-neutral defaults (plain formatting, no naming enforcement, no linter beyond the platform-neutral AI-tell list below) instead of failing.

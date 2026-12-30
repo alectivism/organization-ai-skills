@@ -1,7 +1,8 @@
 ---
 name: subagent-delegation
 description: "Use BEFORE starting any multi-part task (research or comparisons across several sources, reading or summarizing long documents and transcripts, bulk updates across many items, audits, or checking a draft or numbers before they go out). Also use when about to spawn any subagent or worker, or when a task needs 3+ searches or tool calls. Routes gathering, reading, and bulk work to cheaper worker models, and escalates hard reasoning or a final check to a stronger model only when that actually helps."
-status: ready
+metadata:
+  status: ready
 ---
 
 # Subagent Delegation

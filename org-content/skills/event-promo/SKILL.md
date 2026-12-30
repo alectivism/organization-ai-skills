@@ -1,7 +1,8 @@
 ---
 name: event-promo
 description: Promotional content for your organization's events — email invitations, social posts, one-pagers, and speaker or sponsor outreach. Use for "promote [event name]", "write event copy", "event invitation for", or "sell sheet for [event]".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

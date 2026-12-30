@@ -1,7 +1,8 @@
 ---
 name: linkedin-scrape
 description: "Find LinkedIn profiles, posts, companies, and people. Uses public web results when they are enough, the LinkedIn MCP for small batches, and Apify for bulk research or contact enrichment. Use for \"find this person on LinkedIn\", \"who is the head of marketing at\", \"get their LinkedIn posts\", or \"pull LinkedIn profiles for this list\". For ranked prospect lists, use lead-research."
-status: ready
+metadata:
+  status: ready
 allowed-tools:
   - mcp__linkedin__*
   - mcp__claude_ai_Apify__*

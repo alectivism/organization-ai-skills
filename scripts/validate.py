@@ -61,6 +61,7 @@ NAMES_FILE = os.path.abspath(os.path.expanduser(option("--names"))) if option("-
 os.chdir(ROOT)
 problems = []
 
+ALLOWED_KEYS = {"name", "description", "license", "allowed-tools", "metadata", "compatibility"}
 SKIP_DIRS = ("archive", ".git", "node_modules")
 
 
@@ -103,10 +104,17 @@ if not LEAKS_ONLY:
                 problems.append(f"NO DESCRIPTION: {f}")
             if len(description) > 1024:
                 problems.append(f"DESCRIPTION OVER 1,024 CHARACTERS: {f} ({len(description)})")
-            # `status` marks whether a skill still has [BRACKETED] slots to fill.
+            # The keys and limits Anthropic's own checker (skill-creator's
+            # quick_validate.py) accepts. An upload to claude.ai can fail on any other.
+            for key in sorted(set(meta) - ALLOWED_KEYS):
+                problems.append(f"FRONTMATTER KEY: {f} -> '{key}' is not allowed; put it under 'metadata'")
+            if re.search(r"[<>]", description):
+                problems.append(f"ANGLE BRACKETS IN DESCRIPTION: {f}")
+            # `metadata.status` marks whether a skill still has [BRACKETED] slots to fill.
             # `template` and the "> **Template skill.**" callout travel together;
             # everything else is `ready`. Files under templates/ are always template.
-            status = meta.get("status")
+            extra = meta.get("metadata")
+            status = extra.get("status") if isinstance(extra, dict) else None
             has_callout = "**Template skill.**" in text
             if status not in ("ready", "template"):
                 problems.append(

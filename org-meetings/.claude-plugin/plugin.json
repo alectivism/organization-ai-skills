@@ -1,7 +1,7 @@
 {
   "name": "org-meetings",
   "description": "Daily and weekly triage, prep for a specific meeting, meeting write-ups, Slack summaries, and a ledger that tracks what you promised across meetings over time.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Alec Foster",
     "url": "https://github.com/alectivism"

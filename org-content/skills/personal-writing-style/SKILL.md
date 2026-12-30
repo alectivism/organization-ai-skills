@@ -1,7 +1,8 @@
 ---
 name: personal-writing-style
 description: Draft and revise emails, Slack messages, replies, memos, and personal posts in the individual sender's own voice, and strip AI tells from personal prose. The sender's own writing skill, style file, samples, and stated preferences are the authority; this skill fills gaps and supplies defaults only when no personal source exists. Not an organizational style guide. Do not load the organizational brand-voice guide for person-to-person writing.
-status: ready
+metadata:
+  status: ready
 ---
 
 # Personal writing style

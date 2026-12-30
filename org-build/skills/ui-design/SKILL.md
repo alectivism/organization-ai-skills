@@ -1,7 +1,8 @@
 ---
 name: ui-design
 description: "Rules for building or restyling any interface (site, web app, internal tool, phone screen) so it looks designed on purpose and a visitor can tell what to do next. Sets up the project's DESIGN.md, then has a fresh subagent judge the finished page cold. Use before the first UI edit of a session, and for \"build a page\", \"make this look better\", \"why does this look AI-generated\", or \"redesign this screen\"."
-status: ready
+metadata:
+  status: ready
 ---
 
 # UI design

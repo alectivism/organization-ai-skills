@@ -1,7 +1,8 @@
 ---
 name: launch-strategy
 description: Plan launches for programs, research, products, events, or initiatives — scoping, stakeholders, phased rollout, and go-to-market. Use for "plan a launch", "rollout plan", "go-to-market strategy", "how do we launch this".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

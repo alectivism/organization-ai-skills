@@ -1,7 +1,8 @@
 ---
 name: research-brief
 description: Format research findings into structured briefs for different audiences — board updates, member/client summaries, internal team updates, and public-facing summaries. Use for "research brief", "summarize this research", "board update on", or "[program name] summary".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.

@@ -1,7 +1,8 @@
 ---
 name: audience-personas
 description: Your organization's audiences — by type (e.g., end-user, partner, vendor), by role/seniority (executive, governance, technical SME), and by lifecycle stage (prospect, new, renewing) — with what each cares about and how to write, pitch, or present to them. Use when drafting, editing, or tailoring any email, deck, post, or document aimed at a specific audience.
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's real audience segments — or paste your org context and ask Claude to populate them for you. Safe to ship unfilled: with the placeholders left as-is, this skill still teaches the model to reason about audience generically (who is this for, what do they already know, what do they need from this piece) instead of applying no audience lens at all.

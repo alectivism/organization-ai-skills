@@ -1,7 +1,8 @@
 ---
 name: war-council
 description: "Convene a panel of expert personas that argue with each other before you commit to a decision. Use when asked for a war council, a panel, pushback, a second opinion, multiple perspectives, a stress test, a pre-mortem, a devil's advocate, \"what am I missing\", or \"poke holes in this\", and before consequential calls on spend, hiring, positioning, vendor choice, or program direction. For one critic rather than a panel, use org-verifier."
-status: ready
+metadata:
+  status: ready
 ---
 
 # War Council

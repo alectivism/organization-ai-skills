@@ -1,7 +1,7 @@
 {
   "name": "org-research",
   "description": "Cited web research, the right search or fetch tool for each job, LinkedIn and Reddit lookups, and ranked prospect lists that stay read-only against your CRM.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Alec Foster",
     "url": "https://github.com/alectivism"

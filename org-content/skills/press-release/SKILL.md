@@ -1,7 +1,8 @@
 ---
 name: press-release
 description: Wire-ready press releases in your organization's voice — for research, program results, partnerships, events, and announcements. Use for "write a press release", "draft a PR", "announcement for media".
-status: template
+metadata:
+  status: template
 ---
 
 > **Template skill.** Fill in the [BRACKETED] placeholders with your organization's details — or paste your org context and ask Claude to populate them for you.
