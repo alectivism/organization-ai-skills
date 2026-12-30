@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: "Create or maintain a skill, kept inside one project, that starts the app, uses it the way a person would, and saves proof that it works. Use when a project has no scripted way to check a page, tool, command, or automation, for \"make a skill that tests this app\", \"how do we know this works\", or \"audit the verify skill\". Not for unit tests."
+description: "Write or maintain a verify-<app> skill inside one project that starts the app, uses it the way a person would, and saves proof that it works. Use when a project has no scripted way to check a page, tool, command, or automation, and for \"make a skill that tests this app\", \"how do we know this works\", or \"audit the verify skill\". Not for unit tests."
 status: ready
 ---
 

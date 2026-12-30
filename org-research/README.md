@@ -1,6 +1,7 @@
 # org-research
 
-Web research and platform scraping, for Claude and ChatGPT/Codex. Part of
+Cited web research, LinkedIn and Reddit lookups, and ranked prospect lists. For Claude,
+ChatGPT, and Codex. Part of
 [organization-ai-skills](https://github.com/alectivism/organization-ai-skills).
 
 Fill in the `org-context` template skill first if you want `lead-research` to know your
@@ -27,9 +28,9 @@ codex plugin marketplace add alectivism/organization-ai-skills && codex plugin a
 
 ## Related plugins
 
-- **org-agents** — delegate a multi-source research sweep to a cheaper worker model
-- **org-content** — draft from what the research found
-- **org-meetings** — `research-brief` for a briefing built off one research question
+- **org-agents**: delegate a multi-source research sweep to a cheaper worker model
+- **org-content**: draft from what the research found
+- **org-meetings**: `research-brief` for a briefing built off one research question
 
 ## License
 

@@ -1,6 +1,6 @@
 # org-content
 
-Content and communications drafting, for Claude and ChatGPT/Codex. Part of
+Drafts blog posts, press releases, case studies, email, and event copy in your organization's voice, and checks every claim against a source before it ships. For Claude, ChatGPT, and Codex. Part of
 [organization-ai-skills](https://github.com/alectivism/organization-ai-skills).
 
 Most of these skills read the `brand-voice` template skill for naming, tone, boilerplate,
@@ -60,9 +60,9 @@ When the claim load is heavy it hands off to the `org-fact-checker` agent in
 
 ## Related plugins
 
-- **org-agents** — `org-fact-checker` and `org-verifier`, the independent checks before a send
-- **org-research** — gather the evidence a draft cites
-- **org-meetings** — `meeting-followup` writes the meeting up, `email-draft` sends it
+- **org-agents**: `org-fact-checker` and `org-verifier`, the independent checks before a send
+- **org-research**: gather the evidence a draft cites
+- **org-meetings**: `meeting-followup` writes the meeting up, `email-draft` sends it
 
 ## License
 

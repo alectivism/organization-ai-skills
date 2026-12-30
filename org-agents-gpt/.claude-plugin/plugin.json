@@ -1,6 +1,6 @@
 {
   "name": "org-agents-gpt",
-  "description": "The ChatGPT and Codex edition of org-agents: the same delegation and war-council skills, with ten Codex agent templates pinned to the current Astra, Sol, and Luna models at install.",
+  "description": "The ChatGPT and Codex edition of org-agents: the same delegation and war-council skills, plus ten Codex agent templates pinned to the newest Astra, Sol, and Luna models at install.",
   "version": "1.2.0",
   "author": {
     "name": "Alec Foster",

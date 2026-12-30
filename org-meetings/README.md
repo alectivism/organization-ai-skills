@@ -1,7 +1,7 @@
 # org-meetings
 
-Meeting prep, daily and weekly triage, follow-ups, and commitment tracking, for Claude
-and ChatGPT/Codex. Part of
+Preps you for a meeting, writes it up afterwards, triages your day and week, and keeps a
+running list of what you promised. For Claude, ChatGPT, and Codex. Part of
 [organization-ai-skills](https://github.com/alectivism/organization-ai-skills).
 
 Adapts to whichever mail, calendar, chat, and meeting-notes tools are connected
@@ -39,9 +39,9 @@ run does not repeat itself. Configure it once with `python3 scripts/ledger.py in
 
 ## Related plugins
 
-- **org-ops** — `asana-task` to turn a commitment or action item into tracked work
-- **org-content** — `email-draft` for the follow-up message itself
-- **org-agents** — hand a long transcript to a summarizer worker instead of reading it inline
+- **org-ops**: `asana-task` to turn a commitment or action item into tracked work
+- **org-content**: `email-draft` for the follow-up message itself
+- **org-agents**: hand a long transcript to a summarizer worker instead of reading it inline
 
 ## License
 

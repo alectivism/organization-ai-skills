@@ -1,6 +1,6 @@
 ---
 name: factual-accuracy
-description: Check every specific claim against a real source before a deliverable goes out, and hand a heavy claim load to a fact-checker subagent. Use when writing or editing anything with a statistic, price, date, count, name, job title, customer status, quote, chart, or external link, before any send or publish, when a template slot has no known source, when tempted to round or estimate, and for "is this accurate", "can we say this", "where did this come from", or "fact-check this". Covers proposals, decks, email, Slack replies, spreadsheets, and board material. Relax only when asked for sample or placeholder content.
+description: "Check every specific claim against a real source before a deliverable goes out, and hand a heavy claim load to a fact-checker subagent. Use when writing or editing anything with a statistic, price, date, count, name, job title, customer status, quote, chart, or external link, before any send or publish, when a template slot has no known source, when tempted to round or estimate, and for \"is this accurate\", \"can we say this\", \"where did this come from\", or \"fact-check this\". Relax only when asked for sample or placeholder content."
 status: ready
 ---
 

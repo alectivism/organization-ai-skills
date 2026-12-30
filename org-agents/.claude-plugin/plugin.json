@@ -1,6 +1,6 @@
 {
   "name": "org-agents",
-  "description": "Subagent delegation and a war-council decision panel, with six ready worker agents. Sends gathering, reading, and bulk work to cheaper models, says when not to delegate, and escalates only when it helps.",
+  "description": "Two Claude skills and six worker agents that send gathering, reading, and bulk work to cheaper models, say when not to delegate, and convene a war-council panel before a consequential decision.",
   "version": "1.2.0",
   "author": {
     "name": "Alec Foster",

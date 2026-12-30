@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "org-research",
-      "description": "Cited web research, the right search or fetch tool per job, LinkedIn and Reddit scraping, and prospect qualification that stays read-only against your CRM.",
+      "description": "Cited web research, the right search or fetch tool for each job, LinkedIn and Reddit lookups, and ranked prospect lists that stay read-only against your CRM.",
       "version": "1.2.0",
       "source": "./org-research",
       "author": {
@@ -21,7 +21,7 @@
     },
     {
       "name": "org-agents",
-      "description": "Subagent delegation and a war-council decision panel, with six ready worker agents. Sends gathering, reading, and bulk work to cheaper models, says when not to delegate, and escalates only when it helps.",
+      "description": "Two Claude skills and six worker agents that send gathering, reading, and bulk work to cheaper models, say when not to delegate, and convene a war-council panel before a consequential decision.",
       "version": "1.2.0",
       "source": "./org-agents",
       "author": {
@@ -31,7 +31,7 @@
     },
     {
       "name": "org-content",
-      "description": "Content and comms drafting (blog, social, press, case studies, email, events, strategy), audience personas, personal voice with a linter for AI tells, and a factual-accuracy gate with a claim scanner.",
+      "description": "Drafting for blog, social, press, case studies, email, events, and content strategy, with audience personas, a personal-voice linter for AI tells, and a factual-accuracy gate with a claim scanner.",
       "version": "1.2.0",
       "source": "./org-content",
       "author": {
@@ -61,7 +61,7 @@
     },
     {
       "name": "org-build",
-      "description": "For people who build pages and tools with an agent: interface rules that keep a page from looking machine-made, with a fresh-eyes critic, and a generator for a skill that runs your app and captures proof that it works.",
+      "description": "Interface rules that keep a page from looking machine-made, with a fresh-eyes critic, and a generator for a project skill that runs your app and saves proof that it works.",
       "version": "1.0.0",
       "source": "./org-build",
       "author": {

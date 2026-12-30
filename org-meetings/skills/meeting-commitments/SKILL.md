@@ -1,6 +1,6 @@
 ---
 name: meeting-commitments
-description: Track what the person promised in their meetings, drop what is already handled, and return a short ranked list of what they still owe. Use for "what did I promise", "what do I owe people", "what am I behind on", "what is still open from my meetings", or a recurring follow-up list. Also use to schedule that list, to mark commitments done, and on first run to choose where the tracker stores its data. Works with any meeting-notes source that exposes transcripts or summaries, such as Granola or Fireflies. It tracks promises across meetings; it does not write up a single meeting.
+description: "Track what the person promised in their meetings, drop what is already handled, and return a short ranked list of what they still owe. Use for \"what did I promise\", \"what do I owe people\", \"what am I behind on\", \"what is still open from my meetings\", or a recurring follow-up list. Also schedules that list, marks commitments done, and on first run sets where the tracker stores its data. Works with any meeting-notes source that exposes transcripts or summaries, such as Granola or Fireflies. To write up a single meeting, use meeting-followup."
 status: ready
 ---
 
