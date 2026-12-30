@@ -49,6 +49,9 @@ decides.
 
 6. **Resolve every link:**
    `curl -sS -o /dev/null -w "%{http_code} %{url_effective}\n" -L <url>`
+   A good status code only proves the page exists. Open it and check that it
+   supports the claim it is linked to. Report sign-in pages and failed loads as
+   unverified.
 
 7. **Keep wrong and unverified separate.** Collapsing them is the one failure
    that makes your report useless.
@@ -58,6 +61,9 @@ decides.
 Nothing outside this shape.
 
 **Verdict:** clear to send / fix first / blocked
+- *Clear to send* only when every claim was checked and nothing is open.
+- *Fix first* when a claim is wrong.
+- *Blocked* when a claim or source you could not check leaves the verdict open.
 
 **Wrong** (must change before sending)
 - claim as written → what the source says → source and date

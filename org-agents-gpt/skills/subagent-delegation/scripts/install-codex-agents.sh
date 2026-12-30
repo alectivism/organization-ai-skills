@@ -9,11 +9,11 @@
 #                                      tier-tagged files to the current catalog
 #   install-codex-agents.sh [--sync] <target-dir>
 #
-# Tiers resolve by model family, newest generation first: frontier = newest
-# Astra (GPT-6 Astra as of 2026-09-22), standard = newest Sol, the everyday
-# workhorse (GPT-6 Sol), fast = newest Luna, the cheap leaf model (GPT-6 Luna).
-# Catalog priority is not used: it is OpenAI's picker order, and on 2026-09-22
-# it listed GPT-6 Sol above GPT-6 Astra.
+# Tiers resolve by model family, newest version first: frontier = newest Astra,
+# standard = newest Sol, the everyday workhorse, fast = newest Luna, the cheap
+# leaf model. Only the adversarial reviewer uses the frontier tier: its credits
+# cost four times Sol's (2026-12). Catalog priority is not used, because it is
+# the order of OpenAI's model picker, not a ranking.
 set -euo pipefail
 
 org_sync=0
@@ -42,11 +42,13 @@ follow_upgrade() {
 
 # newest_in_family <family>: newest listed gpt-<version>-<family> slug by
 # version number, ties broken by catalog priority. Empty if none is listed.
+# Versions are padded with zeros before sorting. Unpadded, jq sorts [-6] ahead
+# of [-6,-2], so gpt-6-astra beat gpt-6.2-astra.
 newest_in_family() {
   jq -r --arg f "$1" '
     [ .models[] | select(.visibility=="list")
       | select(.slug | test("^gpt-[0-9.]+-" + $f + "($|-)"))
-      | . + {ver: (.slug | capture("^gpt-(?<v>[0-9.]+)-").v | split(".") | map(tonumber))} ]
+      | . + {ver: (.slug | capture("^gpt-(?<v>[0-9.]+)-").v | split(".") | map(tonumber) | (. + [0,0,0])[0:4])} ]
     | sort_by([(.ver | map(-.)), .priority]) | .[0].slug // empty' "${org_catalog}"
 }
 
@@ -110,6 +112,10 @@ for org_source in "${org_template_dir}"/*.toml; do
   org_installed=$((org_installed + 1))
 done
 
-have_catalog || echo "NOTE: no model catalog at ${org_catalog}; templates keep their shipped slugs. Run Codex once, then rerun with --sync."
+if ! command -v jq >/dev/null 2>&1; then
+  echo "NOTE: jq is not installed, so the model names stay as shipped. Install jq (brew install jq, or apt install jq), then rerun with --sync."
+elif ! have_catalog; then
+  echo "NOTE: no model catalog at ${org_catalog}, so the model names stay as shipped. Run Codex once, then rerun with --sync."
+fi
 echo "DONE installed=${org_installed} skipped=${org_skipped} synced=${org_synced}"
 echo "Restart Codex to load newly installed agents."

@@ -14,12 +14,12 @@ evidence from it. Recall is not a source, and neither is a plausible-looking num
 Check what a figure actually counts before calling it correct: a total that is right
 but labeled as something it does not measure is wrong.
 Quotes must match the source word for word, with the speaker's name and title as the
-source gives them. Open every link and confirm it resolves to what the draft says it does.
+source gives them. Open every link and confirm that the page supports the claim; a page that merely loads proves nothing.
 Check names, titles, and the organization's own naming conventions against its
 org-context or brand-voice reference, if one is configured.
 
 Return only:
-VERDICT: clear to send, fix first, or blocked.
+VERDICT: clear to send (every claim checked, nothing open), fix first (a claim is wrong), or blocked (something you could not check leaves it open).
 WRONG: the claim as written, what the source says, and the source plus its date.
 UNVERIFIED: the claim, where you looked, and what would settle it.
 RIGHT BUT MISLABELED: value correct, framing or label wrong.

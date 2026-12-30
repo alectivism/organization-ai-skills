@@ -30,9 +30,9 @@ combination as available only when that schema advertises it.
   sequence in one response. Say that you did, because sequential members see
   each other's arguments and converge.
 
-To install `council-member` and the other Codex agent templates locally, run
-`scripts/install-codex-agents.sh` from the subagent-delegation skill, then
-restart Codex.
+To install `council-member` and the other Codex agents, ask the
+`subagent-delegation` skill in this plugin to install the local Codex agents,
+then restart Codex.
 
 ## Step 1: Frame the decision
 
@@ -134,11 +134,28 @@ challenge is a green light, not a gap in the critique.]
 [weighted by stated confidence. If the panel is split, say split. Never
 manufacture consensus.]
 
+### Dismissed
+[objections the recommendation does not act on, each with the reason, so the reader can overrule you where they disagree]
+
 ### The bet
 If I had to put $1,000 on the outcome: [the bet]
 Confidence: [X]%
 The assumption that would flip it: [one specific thing]
 ```
+
+## Competing-drafts mode (optional)
+
+When the decision is "which version of this", run the council on drafts instead of positions. Two or three members each produce a complete candidate (a deck outline, a proposal, a launch plan) from the same brief, in parallel, without seeing each other's. Put at least one on a different model family if you can. Before you read any of them, write the three to six criteria the brief implies, each one checkable. Then:
+
+1. Read every candidate from start to finish before judging any.
+2. Score them one criterion at a time instead of by overall feel. Have a second judge on a different model score them separately. If you disagree, one of you is biased or a criterion is unclear, so read both sets of reasons before deciding.
+3. Pick one candidate as the base. Prefer the one that is easiest for the next person to extend.
+4. Go through each losing candidate once more and add the one or two things worth keeping to the base by hand, so the result still reads as one idea.
+5. Record what came from which candidate, and what you turned down and why.
+
+Every candidate gets the facts and the audience, even when you hold back the judging criteria. Write the final text in the main conversation.
+
+Adapted from the `arena` skill in pstack (cursor/plugins, MIT License, copyright 2026 Lauren Tan).
 
 ## Rules
 

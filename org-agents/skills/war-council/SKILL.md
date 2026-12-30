@@ -1,6 +1,6 @@
 ---
 name: war-council
-description: "Convene a panel of expert personas that argue with each other before you commit to a decision. Use when asked for a war council, a panel, pushback, a second opinion, multiple perspectives, a stress test, a pre-mortem, a devil's advocate, \"what am I missing\", or \"poke holes in this\", and before consequential calls on spend, hiring, positioning, vendor choice, or program direction. For one critic rather than a panel, spawn the `verifier` role from `subagent-delegation` instead."
+description: "Convene a panel of expert personas that argue with each other before you commit to a decision. Use when asked for a war council, a panel, pushback, a second opinion, multiple perspectives, a stress test, a pre-mortem, a devil's advocate, \"what am I missing\", or \"poke holes in this\", and before consequential calls on spend, hiring, positioning, vendor choice, or program direction. For one critic rather than a panel, spawn `org-verifier` (see `subagent-delegation`) instead."
 status: ready
 ---
 
@@ -15,7 +15,7 @@ Concept adapted from Wade Foster's war-council skill (github.com/zapier/wade-ski
 Do not assume a named agent, model, or reasoning level exists. Availability differs by platform, account, and release. Before convening anything, check the active subagent or collaboration tool schema for this session and treat a role as available only when it actually shows up there.
 
 - **Claude:** if a `council-member`-style custom agent is installed, spawn one per persona with the persona injected in the prompt. If not, spawn a general-purpose subagent per persona instead, model set explicitly (spread across models per Step 3), with the full persona and brief in the prompt.
-- **GPT-5.6 / Codex:** if `council-member` is advertised (installed via the `org-agents-gpt` plugin's `subagent-delegation` skill, `scripts/install-codex-agents.sh`, then restart Codex), spawn one per persona. If not, spawn whatever generic worker the runtime advertises and put the full persona and brief in the prompt instead.
+- **Codex:** if `council-member` is advertised, spawn one per persona. (The `org-agents-gpt` plugin has it: ask its `subagent-delegation` skill to install the Codex agents, then restart Codex.) If not, spawn whatever generic worker the runtime advertises and put the full persona and brief in the prompt instead.
 - **No subagent capability at all:** role-play the members in sequence in one response, and say plainly that you did. Sequential members see each other's arguments and converge, so the independence guarantee is gone; note that limitation in the output.
 
 ## Step 1: Frame the decision
@@ -105,11 +105,28 @@ Do not delegate this. Reconciling the disagreement is where the value is, and a 
 ### Recommendation
 [weighted by stated confidence. If the panel is split, say split. Never manufacture consensus.]
 
+### Dismissed
+[objections the recommendation does not act on, each with the reason, so the reader can overrule you where they disagree]
+
 ### The bet
 If I had to put $1,000 on the outcome: [the bet]
 Confidence: [X]%
 The assumption that would flip it: [one specific thing]
 ```
+
+## Competing-drafts mode (optional)
+
+When the decision is "which version of this", run the council on drafts instead of positions. Two or three members each produce a complete candidate (a deck outline, a proposal, a launch plan) from the same brief, in parallel, without seeing each other's. Put at least one on a different model family if you can. Before you read any of them, write the three to six criteria the brief implies, each one checkable. Then:
+
+1. Read every candidate from start to finish before judging any.
+2. Score them one criterion at a time instead of by overall feel. Have a second judge on a different model score them separately. If you disagree, one of you is biased or a criterion is unclear, so read both sets of reasons before deciding.
+3. Pick one candidate as the base. Prefer the one that is easiest for the next person to extend.
+4. Go through each losing candidate once more and add the one or two things worth keeping to the base by hand, so the result still reads as one idea.
+5. Record what came from which candidate, and what you turned down and why.
+
+Every candidate gets the facts and the audience, even when you hold back the judging criteria. Write the final text in the main conversation.
+
+Adapted from the `arena` skill in pstack (cursor/plugins, MIT License, copyright 2026 Lauren Tan).
 
 ## Rules
 

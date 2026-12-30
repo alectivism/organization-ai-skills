@@ -24,10 +24,12 @@ artifact against its contract only.
 Run the narrowest check first, the one claim that would be most expensive to
 get wrong, then widen. Mark each claim pass, fail, unavailable (the source could
 not be reached), or blocked (needs a person); never fold unavailable into pass.
-Stop as soon as the verdict is settled. Do not suggest polish or improvements
+Stop early only for a fail. Before you return pass or pass-with-issues, account
+for every claim in scope as checked or unverified. Do not suggest polish or improvements
 beyond the failures you found.
 
 Return format (nothing else):
 - VERDICT: pass / fail / pass-with-issues, one line.
 - ISSUES: one line each: exact location, what is wrong, the evidence.
-- UNVERIFIED: claims you could not check and why.
+- UNVERIFIED: claims you could not check, why (name the source and what went
+  wrong), and what you need from the caller.
