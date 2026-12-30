@@ -1,0 +1,103 @@
+{
+  "_about": "Word lists for lint.py. Edit freely; plain text works as is. Entries in filler_phrases and advisory_phrases may also be regular expressions (write a backslash as two). Matching ignores case and curly quotes.",
+
+  "_off": "Names of checks to switch off for a sender who really writes that way. Names: em dash, en dash, double hyphen, arrow, overused word, intensifier, candor marker, filler, antithesis, vague attribution, -ing tail, list label, clipped fragments, repeated opener, serial comma.",
+  "off": [],
+
+  "_always_replace": "Blocking. Also matches endings: leverage catches leveraging.",
+  "always_replace": [
+    "delve", "leverage", "landscape", "tapestry", "realm", "seamless",
+    "cutting-edge", "pivotal", "crucial", "underscore", "unveil", "foster",
+    "streamline", "empower", "utilize", "synergy", "synergies",
+    "game-changer", "game-changing", "unlock", "unleash", "spearhead",
+    "moreover", "furthermore"
+  ],
+
+  "_name_exempt": "Words above that are also surnames. Capitalized in the middle of a sentence, they pass.",
+  "name_exempt": ["foster"],
+
+  "_consider": "Advisory. AI drafts overuse these, but each has honest uses.",
+  "consider": [
+    "robust", "comprehensive", "harness", "elevate", "boast", "testament",
+    "unpack", "crux", "actionable", "additionally", "quietly", "valuable",
+    "enhance", "garner", "align with", "associated with",
+    "load-bearing", "smoking gun", "worth flagging",
+    "north star", "flywheel", "substrate", "paradigm", "bedrock", "nexus",
+    "modality", "endgame", "gold-plating", "serves as", "stands as"
+  ],
+
+  "_empty_intensifiers": "Blocking, except on a line that reports statistics (p < 0.05).",
+  "empty_intensifiers": [
+    "very", "really", "extremely", "incredibly", "significantly", "truly",
+    "world-class"
+  ],
+
+  "_candor_markers": "Blocking. State the point without announcing that it is sincere.",
+  "candor_markers": [
+    "honestly", "frankly", "candidly", "to be honest", "in all honesty",
+    "the honest truth"
+  ],
+
+  "_copy_paste_fingerprints": "Blocking. Left behind when text is pasted from a chat.",
+  "copy_paste_fingerprints": [
+    "i hope this helps", "certainly!", "great question",
+    "you're absolutely right", "you are absolutely right",
+    "as of my last update", "citeturn", "oai_citation", "contentreference",
+    "[your name]", "[insert"
+  ],
+
+  "_filler_phrases": "Blocking. The value says what to do instead.",
+  "filler_phrases": {
+    "in order to": "write: to",
+    "due to the fact that": "write: because",
+    "it(?:'s| is) important to (?:note|remember|mention)": "delete it",
+    "it(?:'s| is) worth (?:noting|mentioning|remembering)": "delete it",
+    "when it comes to": "name the subject",
+    "at (?:its|their) core": "delete it",
+    "in today's (?:world|environment|market)": "delete it"
+  },
+
+  "_advisory_phrases": "Advisory. The key is the advice shown; the list holds the phrases.",
+  "advisory_phrases": {
+    "inflated importance: give the fact that shows it, or cut": [
+      "(?:is|was) a testament to",
+      "(?:stands?|serves?) as a (?:testament|reminder)",
+      "mark(?:s|ed|ing) an? (?:pivotal|significant|key|major|new|important|turning) (?:moment|point|shift|step|milestone|chapter|era)",
+      "reflect(?:s|ing) (?:a |the )?broader",
+      "set(?:s|ting)? the stage for", "(?:enduring|lasting) legacy",
+      "indelible mark", "deeply rooted",
+      "represents? an? (?:shift|turning point|milestone|new era)"
+    ],
+    "press coverage offered as proof: cite the outlet for one claim": [
+      "(?:featured|profiled|spotlighted|showcased) (?:in|by)",
+      "(?:widespread|extensive|national|international) (?:media )?coverage"
+    ],
+    "brochure wording: use the fact that would earn it": [
+      "nestled", "vibrant", "renowned", "ground-?breaking", "breathtaking",
+      "state[- ]of[- ]the[- ]art", "best[- ]in[- ]class", "in the heart of",
+      "rich (?:history|heritage|tradition|culture)",
+      "commitment to (?:excellence|quality|innovation)"
+    ],
+    "challenges formula: name the problem and drop the wrap-up": [
+      "despite (?:these|its|their|the|such) challenges",
+      "faces? (?:several|many|numerous|significant|a number of) challenges",
+      "continues? to thrive"
+    ],
+    "gap filler: say once what is unknown and what to do about it": [
+      "not widely (?:documented|reported|known|disclosed|available)",
+      "details (?:are|remain) (?:limited|scarce|sparse)",
+      "based on (?:the )?available information"
+    ],
+    "speculative opener: state the claim and the evidence": [
+      "(?:imagine|envision|picture) (?:a|the) (?:world|future) (?:where|in which)"
+    ],
+    "generic endorsement: give the reason": [
+      "worth (?:a look|your time|checking out)", "must[- ]read",
+      "thank me later", "don't sleep on this"
+    ],
+    "summary ending: end on the last new fact": [
+      "in conclusion", "in summary", "to sum up", "to summarize",
+      "only time will tell", "as we move forward"
+    ]
+  }
+}

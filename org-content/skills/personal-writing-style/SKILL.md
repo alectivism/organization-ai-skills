@@ -91,21 +91,36 @@ These apply to every draft, including one written in a strong personal voice. Th
 
 ### Mechanical
 
-The linter catches these. Apply them by hand when no shell is available.
+The linter catches these. Apply them by hand when no shell is available. It sorts what it finds into two groups: **fix** and **consider**.
 
-- **Em dashes** — zero in flowing prose, in either the long-dash or the double-hyphen form. One per line is allowed as a separator in a list item or heading, as in this bullet. En dashes only in tight ranges (`2024–2026`).
-- **Always-replace words** — delve, leverage, landscape, tapestry, realm, robust, comprehensive, seamless, cutting-edge, pivotal, crucial, underscore, unveil, harness, foster, streamline, empower, utilize, synergy, game-changer, unlock, unleash, boast, testament, elevate, spearhead, and their inflected forms. Use the plain word: utilize to use, facilitate to help, foster to encourage, streamline to simplify, underscore to highlight, unveil to reveal.
-- **Empty intensifiers** — very, really, extremely, incredibly, significantly, truly, world-class. Cut them or replace with a fact.
-- **Candor markers** — honestly, frankly, candidly, "to be honest". State the point without announcing its sincerity.
-- **Copy-paste fingerprints** — "I hope this helps", "Certainly!", "Great question", "As an AI", citation artifacts (`citeturn`, `oai_citation`, `contentReference`), AI-tool UTM parameters in links, unfilled placeholders (`[Your Name]`, `[INSERT ...]`), "as of my last update".
-- **List labels take a colon, not a period** — `**Owner:** Priya`, never `**Owner.** Priya`.
+**Fix:**
+
+- **Em dashes:** none in flowing prose, as a long dash or a double hyphen. One per line is allowed as the separator in a list item or heading. En dashes only in tight ranges (`2024–2026`). No arrows inside a sentence.
+- **Overused words:** delve, leverage, landscape, tapestry, realm, seamless, cutting-edge, pivotal, crucial, underscore, unveil, foster, streamline, empower, utilize, synergy, game-changer, unlock, unleash, spearhead, moreover, furthermore, and their other forms. Use the plain word: utilize to use, facilitate to help, foster to encourage, streamline to simplify, underscore to highlight, unveil to reveal.
+- **Empty intensifiers:** very, really, extremely, incredibly, significantly, truly, world-class. Cut them or give the fact.
+- **Candor markers:** honestly, frankly, candidly, "to be honest". State the point without announcing that it is sincere.
+- **Filler:** "in order to", "due to the fact that", "it is important to note", "it's worth noting", "when it comes to", "at its core", "in today's world". Cut it or use the short word.
+- **Antithesis with a formula:** "not only X but Y", "not just X but Y", "no X, just Y". State Y.
+- **Clipped fragments:** two or more sentences in a row of four words or fewer, used for punch. See below.
+- **Pasted from a chat:** "I hope this helps", "Certainly!", "Great question", "As an AI", citation codes (`citeturn`, `oai_citation`, `contentReference`), AI tool tags in links (`utm_source=chatgpt.com`), unfilled placeholders (`[Your Name]`, `[INSERT ...]`, `2026-XX-XX`), "as of my last update".
+- **List labels take a colon, not a period:** `**Owner:** Priya`, never `**Owner.** Priya`.
+
+**Consider** (each has honest uses, so read the sentence and decide):
+
+- **Words that cluster in AI drafts:** robust, comprehensive, harness, elevate, testament, unpack, actionable, enhance, garner, "align with", "serves as", and abstract nouns such as north star, flywheel, bedrock, and nexus.
+- **"It isn't X, it's Y":** say what it is.
+- **Repeated openers:** three sentences in a row that start with the same word.
+- **Vague sources:** "experts believe", "research shows". Name the source or cut the claim.
+- **Tails that end in -ing:** "..., ensuring alignment". Cut the tail, or state the fact it points at.
+- **Stock phrases:** "marks a turning point", "featured in", "renowned", "despite these challenges", "details are limited", "imagine a world where", "in conclusion".
+- **Serial comma:** a list of three or more with no comma before the last item. This is a style choice; switch it off for a sender who leaves it out.
 
 ### Structural
 
-These give AI away more reliably than word choice, and no linter catches them.
+These give AI away more reliably than word choice, and the linter catches only a few of them.
 
 - **False agency** — "the data tells us", "the decision emerges", "the market rewards". Name the person who acts, or use "you".
-- **The antithesis family** — "It's not X, it's Y", "This isn't about X, it's about Y", "not just X but also Y", "no X, just Y". State Y. One contrast per piece at most.
+- **The antithesis family** — "It's not X, it's Y", "This isn't about X, it's about Y", and the same move split over two sentences. State Y. One contrast per piece at most, and only when the reader would assume the opposite.
 - **Negative listing** — "Not a tool. Not a feature. A platform." Say what it is.
 - **False ranges** — "from the boardroom to the codebase", "from startups to the Fortune 500". Name the real scope.
 - **Stacked hedges** — "could potentially", "may eventually", "might ultimately". Pick one hedge or commit.
@@ -117,19 +132,38 @@ These give AI away more reliably than word choice, and no linter catches them.
 - **Symmetric bullet lists** — five verbless items of near-identical length read as machine organizing. Turn them into sentences or into claims someone could check.
 - **Over-structuring** — headings every few lines, or formulaic ones (Overview, Key Points, Takeaways). In a message, usually no headings at all.
 
+### Clipped fragments
+
+Two or more short sentences in a row, used for punch, are one of the easiest signs to spot. They show up most in headings and slide titles. Join them, or keep one:
+
+| Instead of | Write |
+|---|---|
+| "Eight pages. Two ways in." | "Eight pages, and two ways to read them" |
+| "Not a feature. A hook." | "It is a hook rather than a feature" |
+| "One source. Two doors." | "One source, read through two doors" |
+
+A single short sentence is fine.
+
 ## Run the linter
 
-- **Claude Code** — `python3 "${CLAUDE_PLUGIN_ROOT}/skills/personal-writing-style/scripts/lint.py" <draft-file>`
-- **Codex or any shell without that variable** — resolve `scripts/lint.py` relative to this skill's own directory.
-- **No shell (plain chat, mobile, web)** — apply the mechanical list above by hand. That list is complete; the script only automates it.
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/lint.py" draft.md
+python3 "${CLAUDE_SKILL_DIR}/scripts/lint.py" --stdin < draft.md
+```
 
-Flags: `--stdin` for piped text, `--strict` to reject every em dash including list separators, `--allow-em-dashes` when the sender's established style genuinely uses them (a confirmed personal pattern outranks the default).
+`${CLAUDE_SKILL_DIR}` is this skill's folder in Claude Code. In Codex and other agents, use the path relative to this skill folder. With no shell (plain chat, phone, web), apply the lists above by hand.
 
-The script is self-contained and loads no organization voice guide. Fix every hit, or state why a hit is a real feature of that person's writing.
+- `--strict` rejects every em dash, including list separators. `--allow-em-dashes` is for a sender whose own writing uses them, which outranks the default.
+- Exit code 1 means there is something to fix. 0 means nothing to fix, though there may be things to consider. 2 means the file could not be read.
+- It needs only Python 3 and does not load any organization's voice guide. A finding is a reason to look again, not proof of who wrote the text.
 
-### Extending the banned-word list
+Fix every "fix" finding, or say why it is a real feature of that person's writing.
 
-`scripts/lint.py` ships with a generic, non-org-specific set of AI-tell words (see `ALWAYS`, `INTENS`, and `CANDOR` in the script). If your organization has its own house-style banned terms (jargon, clichés specific to your industry, words your organization has decided never to use), do not edit the script. Instead maintain them in the `brand-voice` template skill's "Terms to Avoid" section and check a draft against both: the linter for the generic AI tells, the `brand-voice` list by hand or with a small wrapper script for organization-specific terms.
+### Change the word lists
+
+The lists are in `scripts/lint-rules.json`, not in the script. Add a sender's own banned words to `always_replace`, move a word to `consider`, or name a whole check under `off`. To keep a personal version that survives an update of this skill, copy the file somewhere else and pass `--rules <your file>`.
+
+Words that an organization has decided never to use belong in the `brand-voice` template skill, which has its own linter and its own list.
 
 ## Before returning
 
@@ -156,29 +190,6 @@ The durable version of this is the user's own skill, not a profile file. Once pr
 - Never expose credentials, personal data, member data, financials, or contract terms. Use a placeholder when a sensitive detail is not needed.
 - Draft only. Do not send, post, publish, or update an external system without explicit approval.
 
-### Clipped fragments (the loudest tell)
+## Credits
 
-Do not write two short sentences where one belongs. This pattern is banned:
-
-- "Eight pages. Two ways in."
-- "Not a feature. A hook."
-- "One source. Two doors."
-- "It works. Mostly."
-
-Two or more consecutive sentences of four words or fewer, used for punch. It reads as
-machine-written to anyone who has spent time around AI output, and it is the single
-most recognisable tell in Claude's default voice.
-
-Join them, or pick one:
-
-| Instead of | Write |
-|---|---|
-| "Eight pages. Two ways in." | "Eight pages, and two ways to read them" |
-| "Not a feature. A hook." | "It is a hook rather than a feature" |
-| "One source. Two doors." | "One source, read through two doors" |
-
-Applies to slide titles and headings as much as to prose, and headings are where it
-shows up most. `lint.py` flags it as "clipped fragments" and blocks on it.
-
-A single short sentence is fine. Two in a row is the problem, and three is a
-signature.
+Parts of the linter are adapted from the `unslop` skill in pstack (cursor/plugins, MIT, Lauren Tan) and from blader/humanizer (MIT, Siqi Chen). Their notices are in `THIRD-PARTY-LICENSES.md`.
