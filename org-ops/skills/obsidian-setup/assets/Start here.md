@@ -3,7 +3,7 @@
 This folder is your vault. It is a normal folder on your Mac, and these are normal text
 files. If you delete Obsidian tomorrow, every note in here still opens.
 
-Nobody else can see this. It is not synced to the org and there is no admin view.
+Nobody else can see this. It is not synced anywhere, and there is no admin view.
 
 ## The three things worth knowing
 

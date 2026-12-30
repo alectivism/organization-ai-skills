@@ -8,6 +8,15 @@ Adapts to whichever mail, calendar, chat, and meeting-notes tools are connected
 (Microsoft 365 or Google Workspace; Slack or Teams; Granola, Fireflies, or any source
 that exposes a transcript).
 
+## Install
+
+```bash
+# Claude Code 2.1.275 or later
+claude plugin install org-meetings --marketplace alectivism/organization-ai-skills
+# Codex
+codex plugin marketplace add alectivism/organization-ai-skills && codex plugin add org-meetings@organization-ai-skills
+```
+
 ## Skills (7)
 
 | Skill | What it does |

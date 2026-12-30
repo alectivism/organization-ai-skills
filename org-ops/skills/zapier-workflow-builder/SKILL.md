@@ -67,6 +67,8 @@ Duplicate templates from the TEMPLATES folder, never edit the originals, and mov
 
 If your org pre-authenticates and shares certain app connections across the team (a CRM enrichment tool, an AI provider, a shared inbox), point users to those instead of having them connect their own accounts — it avoids duplicate auth, keeps API usage on one bill, and means a workflow doesn't break when an individual staffer leaves. For AI by Zapier steps, default to the free "Zapier-provided" model unless the task needs stronger reasoning, in which case use the org's shared AI connection. Zapier's model roster and pricing change often: check the Zap editor's model picker for what's current rather than trusting any specific model name, and treat "cheapest/free model that can do the extraction" as the selection rule.
 
+If a shared connection is missing or refuses access, name the app and ask the workspace admin to fix it. Keep the Zap off until its connection test passes.
+
 **When to split into multiple Zaps:**
 - More than 8 steps — hard to debug
 - Unrelated actions for different teams
@@ -235,6 +237,19 @@ A Zap loop happens when Zap A triggers Zap B which triggers Zap A. Prevention:
 - Add a guard field (e.g., `processed_by_zap = true`) and filter on it
 - For Google Sheets: use "Trigger Column" to only fire on specific column changes
 - Never have two Zaps that read/write the same data without loop guards
+
+---
+
+## Duplicate and Interrupted Runs
+
+Every Zap that writes somewhere has to answer two questions before it goes live: what happens if it runs twice on the same trigger, and what happens if the last run stopped halfway? Zapier retries, people trigger things again by hand, and a step can fail after an earlier one already wrote. If either answer is "it depends on what was left behind", add these:
+
+- **A stable ID:** carry the source record's ID (form response, email message, row) into everything the Zap creates, in a field or in the title.
+- **Search before create:** look the ID up in the target app first and update the existing item. Use "Find or Create" actions where the app has them.
+- **Mark it done last:** write a `processed_at` column, a label, or a tag on the source as the final step, so a half-finished run is visible and a rerun knows where to pick up.
+- **Test it on purpose:** fire the same trigger twice, then run once with a later step forced to fail. The target should have one item and no stray notifications.
+
+(Adapted from the `make-operations-idempotent` principle in pstack, cursor/plugins, MIT License, copyright 2026 Lauren Tan.)
 
 ---
 

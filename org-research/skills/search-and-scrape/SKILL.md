@@ -1,42 +1,42 @@
 ---
 name: search-and-scrape
-description: Use BEFORE any web search, lookup, or page fetch/scrape to pick the right tool instead of defaulting to one. Routes SEARCH across parallel-search (general default), Exa (semantic / find-similar / discovery), and Perplexity (synthesized cited answers + deep research); routes FETCH across Jina Reader (default, fast/cheap) and Firecrawl (JS-heavy / anti-bot / structured extract / crawl). Defers to linkedin-scrape and reddit-scrape for those platforms. Triggers on "search", "look up", "find out", "research", "scrape", "fetch this page", "get this article".
+description: Use before any web search, lookup, or page fetch to pick the right tool instead of defaulting to one. Starts with the built-in search and fetch, then picks a connector for the gap that is left, such as Jina Reader, parallel-search, Exa, Perplexity, Tavily, or Firecrawl. Sends LinkedIn and Reddit work to linkedin-scrape and reddit-scrape. Use for "search", "look up", "find out", "scrape", "fetch this page", "get this article".
 status: ready
 ---
 
-# Search & Scrape Routing
+# Search and scrape
 
-Pick the tool that fits the job. Do not reflexively use one tool for everything. The two tables below are the decision logic.
+## Start with the built-in tools
 
-## SEARCH — finding information on the web
+- **You have the address:** open it with the built-in page fetch.
+- **You need to find it:** use the built-in web search and open the best sources. A search snippet helps you find a page; it is not a source.
+- **It may have changed** (prices, stock, job titles): read the seller's or publisher's own current page.
+- **Stop when you have enough** reliable information. Use a connector only to fill a gap that matters, or when the user asks for it.
 
-| Situation | Tool | Why |
+Some built-in fetch tools return a summary of the page, not the page. When you need exact wording or the whole text, use Jina Reader.
+
+## Then pick a connector for the gap
+
+Use only the ones connected in this session. If one that would help is missing, say what it would add and carry on with what you have.
+
+| The gap | Use | Why |
 |---|---|---|
-| **Default** — facts, news, "what is X", finding a URL, most lookups | **parallel-search** (`web_search`/`web_fetch`) | Cheap (effectively unlimited here), fast, LLM-optimized excerpts. Handles ~90% of searches. |
-| "Find pages **like** this", discovery by **meaning** not keywords, niche/technical sources, specific entity pages (papers, company/people pages), "find similar / find more like" | **Exa** (`web_search_exa`) | Neural/semantic search. Wins when keyword search returns junk or you want conceptual matches. Free tier is generous; content bundled with results. |
-| Need a **synthesized, cited answer** (not a list of links), multi-hop factual question | **Perplexity** `perplexity_ask` | Returns an answer with citations in one shot. |
-| **Deep research report** — multi-source, comprehensive, time OK to spend 30s+ | **Perplexity** `perplexity_research` | Heaviest/most expensive; reserve for genuine deep dives. |
-| Step-by-step analytical reasoning over web facts | **Perplexity** `perplexity_reason` | |
+| The fetch came back short, cut off, or as a summary | **Jina Reader** (`read_url`) | Clean text of a public page, with a free tier. Try it before anything that costs credits |
+| Many searches or many pages at once, or results for another country | **parallel-search** (`web_search`, `web_fetch`) | Several queries or addresses in one call |
+| Pages like this one, or a search by meaning when keywords return junk | **Exa** (`web_search_exa`) | Matches meaning; good for papers, companies, and niche sources |
+| One cited answer to a question with several parts | **Perplexity** (`perplexity_ask`) | An answer with its sources |
+| A long report from many sources | **Perplexity** (`perplexity_research`) | Slow and the most expensive; only for a real deep dive |
+| A page built in the browser, a bot check, fields in a fixed format, or a whole site | **Firecrawl** | Runs the page like a browser. Costs credits |
 
-**Don't:** use `perplexity_search` (raw links) — parallel-search already returns links cheaper. Don't burn `perplexity_research` credits on questions `perplexity_ask` or parallel-search can answer. Don't reach for Exa when a plain keyword search would find it.
+Do not spend a deep research run on a question that one search answers.
 
-**Reddit search note:** built-in WebSearch is blocked from reddit.com. Use parallel-search with `site:reddit.com`, or Gemini.
+**Before Firecrawl:** look for another source or a public data file first. Then start with the one page and the fields you need. Crawl more pages only when the task needs them. Its stealth mode costs several times a normal page.
 
-## FETCH / SCRAPE — pulling content from a specific URL
+If a gap is left after that, say what you could verify and what is still unavailable.
 
-| Situation | Tool | Why |
-|---|---|---|
-| **Default** — fetch a normal article/page as clean markdown | **Jina Reader** (`jina_reader`) | Fast, free, clean markdown. First choice for static/simple pages. |
-| Page is **JS-heavy / SPA**, behind **anti-bot/Cloudflare**, needs **structured extraction** (schema), **multi-page crawl**, browser actions, or screenshots | **Firecrawl** (`firecrawl_scrape` / `firecrawl_crawl` / `firecrawl_extract`) | Renders JS, defeats anti-bot, extracts structured data, crawls sites. Costs credits — escalate to it only when Jina returns junk or the page needs rendering. |
-| Firecrawl Stealth mode | use sparingly | 5 credits/page vs 1 — don't hit protected sites at volume casually. |
+## Sites with their own skill
 
-**Escalation rule:** try Jina first. If the result is empty/garbled or the page is clearly dynamic, escalate to Firecrawl.
+- **LinkedIn** (profiles, posts, people, companies): page readers are blocked. Use `linkedin-scrape`.
+- **Reddit** (posts, comments, subreddits): most page readers are blocked, and so are the `.json` and `.rss` addresses without a sign-in. Use `reddit-scrape`.
 
-## Platform-specific — DEFER to the dedicated skills
-
-- **LinkedIn** (profiles, posts, people/company search): both Firecrawl and Jina are **blocked**. Use the **`linkedin-scrape`** skill (LinkedIn MCP default, Apify for large bulk). Do not attempt Firecrawl/Jina/WebFetch on linkedin.com.
-- **Reddit** (posts, comments, subreddits, keyword search): Firecrawl, Jina, and WebFetch are all **blocked** from reddit.com. Use the **`reddit-scrape`** skill, or append `.json` to a Reddit URL, or Gemini/Search1API.
-
-## Notes
-- `webcrawler` MCP is disabled — Firecrawl + Jina cover its use cases.
-- Skills don't apply in Claude Desktop/mobile; this routing is for Claude Code.
+Use public pages and connections the user has approved. If a signed-in session hits a security check or a rate limit, stop and tell the user.

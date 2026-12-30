@@ -4,6 +4,15 @@ Operations: tracked work, documents, launches, automations, notes, and the path 
 fixing a skill that is wrong. For Claude and ChatGPT/Codex. Part of
 [organization-ai-skills](https://github.com/alectivism/organization-ai-skills).
 
+## Install
+
+```bash
+# Claude Code 2.1.275 or later
+claude plugin install org-ops --marketplace alectivism/organization-ai-skills
+# Codex
+codex plugin marketplace add alectivism/organization-ai-skills && codex plugin add org-ops@organization-ai-skills
+```
+
 ## Skills (7)
 
 | Skill | What it does |

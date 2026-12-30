@@ -2,8 +2,7 @@
 # Getting existing notes in, by whatever they use now
 
 Ask "what do you use for notes today?" first, then find them below. The tools in this
-file are the ones staff actually named on a recent all-hands call, in roughly the order
-they came up. Do not lead with Evernote; one person uses it.
+file are listed roughly by how often office staff use them.
 
 Two rules for every path here:
 
@@ -83,8 +82,6 @@ not the calls. Import those, and skip the raw transcripts unless there is a reas
 
 ## A running Excel or Google Sheet
 
-Named on the call as the file tracking open opportunities.
-
 **Leave it alone.** A spreadsheet that people update is doing a job markdown does badly.
 Do not convert it.
 
@@ -111,16 +108,12 @@ Importer signs in to Microsoft and pulls sections directly. No manual export.
 
 ## Evernote
 
-One person on the team uses this, so do not lead with it.
-
 Select notebooks, **Export** to `.enex`, then Importer. Export notebook by notebook for a
 large account rather than everything at once.
 
-An official Evernote MCP server is announced but not generally available. As of
-[DATE], re-check before relying on this: Evernote's own documentation and
-third-party coverage both describe it as in development with a waitlist. Community
-servers exist but need a gated API key. So the import path is the only actionable one
-today.
+As of August 2026, Evernote's own MCP server was announced but still behind a waitlist,
+and community servers needed an API key that Evernote hands out by request. Check again
+before recommending one. The import above works today.
 
 ---
 
@@ -132,7 +125,7 @@ Google Takeout, select Keep. Comes out as HTML plus JSON, which Importer handles
 
 ## Paper notebooks
 
-Said on the call, and worth taking seriously rather than treating as a joke. Someone who
+Take this one seriously. Someone who
 has tried several apps and gone back to paper has learned something real.
 
 Do not try to convert the notebooks. The useful move is a single note in the vault for
@@ -152,7 +145,7 @@ land cleanly.
 ## The hard rule, whatever the source
 
 **Personal notes stay personal.** The vault is on their machine. Nothing here uploads,
-copies, or syncs anyone's notes to the org, and no step should ever ask them to put personal
+copies, or syncs anyone's notes to a company, and no step should ever ask them to put personal
 notes in a company folder.
 
 If a request starts to sound like bulk-importing someone's personal vault into a shared

@@ -1,7 +1,7 @@
 # Fact-checker brief (standalone)
 
-Paste this as the instructions for a general-purpose subagent with its model
-pinned high when your `org-agents` plugin's `org-fact-checker` agent is not
+Paste this as the instructions for a general-purpose subagent on a mid-tier model
+(Sonnet or Sol) when your `org-agents` plugin's `org-fact-checker` agent is not
 installed or not available. Give it the draft path, the sources already
 opened, and the claims that could not be traced. Same checks, same return
 format as the packaged agent.
@@ -50,6 +50,9 @@ decides.
 
 6. **Resolve every link:**
    `curl -sS -o /dev/null -w "%{http_code} %{url_effective}\n" -L <url>`
+   A good status code only proves the page exists. Open it and check that it
+   supports the claim it is linked to. Report sign-in pages and failed loads as
+   unverified.
 
 7. **Keep wrong and unverified separate.** Collapsing them is the one failure
    that makes your report useless.

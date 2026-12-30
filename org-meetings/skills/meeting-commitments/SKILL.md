@@ -1,6 +1,6 @@
 ---
 name: meeting-commitments
-description: Track what the person promised in their meetings, suppress what is already handled, and hand back a short ranked list of what they still owe. Use when someone asks what they committed to, what they owe people, what they forgot, what is outstanding from their calls, "collect everything I was supposed to do", "what did I promise", "what am I behind on", "what's still open from my meetings", or asks for a recurring follow-up list. Also use to set that list up as a scheduled task, to mark commitments done, and on first run to configure where the tracker stores its data. Works against any meeting-notes source that exposes transcripts or summaries (Granola and Fireflies are used below as the worked examples). This tracks commitments across meetings over time; it does not write up an individual meeting.
+description: Track what the person promised in their meetings, drop what is already handled, and return a short ranked list of what they still owe. Use for "what did I promise", "what do I owe people", "what am I behind on", "what is still open from my meetings", or a recurring follow-up list. Also use to schedule that list, to mark commitments done, and on first run to choose where the tracker stores its data. Works with any meeting-notes source that exposes transcripts or summaries, such as Granola or Fireflies. It tracks promises across meetings; it does not write up a single meeting.
 status: ready
 ---
 
@@ -53,10 +53,11 @@ config choice, not a code path.
 Resolve the script, never hardcode it:
 
 ```bash
-LEDGER=$(ls "${CLAUDE_PLUGIN_ROOT}/skills/meeting-commitments/scripts/ledger.py" \
-            ~/.claude/skills/meeting-commitments/scripts/ledger.py \
-            "$STORE/ledger.py" 2>/dev/null | head -1)
+LEDGER=$(ls "${CLAUDE_SKILL_DIR}/scripts/ledger.py" "$STORE/ledger.py" 2>/dev/null | head -1)
 ```
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder in Claude Code. Other agents use the path
+relative to the skill folder.
 
 Paths inside `config.json` should be bare filenames, not absolute paths. The
 same folder is mounted at different absolute paths on a host and in a sandbox,

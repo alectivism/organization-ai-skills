@@ -45,8 +45,11 @@ Helper script for every filesystem and git step: `scripts/proposal.py`.
 **1. Find the file:** never guess a path, since installs differ.
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/propose-skill-edit/scripts/proposal.py" locate document-find
+python3 "${CLAUDE_SKILL_DIR}/scripts/proposal.py" locate document-find
 ```
+
+`${CLAUDE_SKILL_DIR}` is this skill's folder in Claude Code. Other agents use the path
+relative to the skill folder. The later examples shorten it to `.../proposal.py`.
 
 With no name it lists every skill and agent installed across the plugins in
 your org's fork.
@@ -61,7 +64,24 @@ Push for evidence: where does the correct version come from. A team call, a
 meeting note, an internal doc, your own program. Guessing at a correction is the
 same failure as the error being reported.
 
-**3. Draft the edit against a working copy:** never edit the install.
+**3. Classify the failure before you draft anything:** the class decides what kind of
+proposal is worth filing:
+
+| What happened | Class | The right proposal |
+|---|---|---|
+| The skill never loaded when it should have | Missed trigger | Tune the `description` so it fires. No body edit |
+| It loaded, and the text is wrong or stale | Wrong content | A correction with evidence (the usual case) |
+| It loaded, the text is right, and the model ignored it | Execution failure | No skill edit. Report the failure with the transcript |
+| The guidance is there but buried or easy to skip | Placement | Move or reword the line. Do not add a second copy |
+| A script could enforce the rule | Mechanism | Propose the check, not more prose |
+
+Read the whole target skill first. If clear, well-placed guidance is already there,
+the class is execution failure, and another sentence will not fix it.
+
+(Classification adapted from the `reflect` skill in pstack, cursor/plugins, MIT License,
+copyright 2026 Lauren Tan.)
+
+**4. Draft the edit against a working copy:** never edit the install.
 
 ```bash
 python3 .../proposal.py draft document-find
@@ -72,7 +92,7 @@ and voice: this is going into a shared skill, so a paragraph that reads
 differently from everything around it will get rewritten before it lands.
 Change the minimum that fixes the problem.
 
-**4. Bundle it:**
+**5. Bundle it:**
 
 ```bash
 python3 .../proposal.py bundle document-find \
@@ -91,7 +111,7 @@ set it) and contains the problem, the fix, the evidence, and an applyable patch.
 A proposal with no drafted edit is still worth filing. Omit `--edited` and it
 becomes a described request rather than a patch.
 
-**5. Submit it:** check what is available, then send through the highest one
+**6. Submit it:** check what is available, then send through the highest one
 that works:
 
 ```bash
@@ -135,11 +155,23 @@ python3 .../proposal.py apply FILE --check   # does the patch still apply
 python3 .../proposal.py apply FILE           # apply to the working tree
 ```
 
+Add `--repo <your checkout>` when the script you run is an installed copy.
+
 Proposals that arrive from the Slack channel show up as pull requests instead, already carrying the PR template's problem, source, and verification sections.
 
-`apply` refuses on a conflict rather than forcing it, which is the right outcome:
-the file moved since the proposal was written, so the intent needs re-applying
-by hand. Applying stages nothing and commits nothing. Review with `git diff`,
+A bundle comes from someone else, so `apply` treats it as untrusted. It prints the diff
+under `## Patch` and uses only that. It refuses:
+
+- a patch that touches any file except the one the bundle names
+- anything but an existing `.md` file outside `hooks`, `scripts`, and `.claude-plugin`
+- an added line that Claude Code would run as a command when the skill loads
+- a change to any frontmatter setting except `description`
+
+Make script, hook, and setting changes by hand. Read the diff yourself too: these checks
+stop code, not bad advice.
+
+`apply` also refuses on a conflict. The file changed since the proposal was written, so
+make the same change by hand. Applying stages nothing and commits nothing. Review with `git diff`,
 then commit, then bump the plugin version in both `plugin.json` and
 `.claude-plugin/marketplace.json` so staff installs pick it up.
 

@@ -267,7 +267,7 @@ def cmd_hook_write():
                if heavy else
                "Verify each claim against a source opened this session. ")
             + "Unverifiable claims go into one gap ask, not into the draft. "
-            f"When they check out: claim-scan.py --verified '{path}'"
+            f"When they check out: python3 '{os.path.abspath(__file__)}' --verified '{path}'"
         )
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PostToolUse", "additionalContext": note}}))
@@ -321,10 +321,12 @@ def main():
         print(__doc__)
         return 0
     mode = args[0]
-    if mode == "--hook":
-        return cmd_hook_write()
-    if mode == "--hook-pbcopy":
-        return cmd_hook_pbcopy()
+    if mode in ("--hook", "--hook-pbcopy"):
+        try:  # a bug in this check must never block someone's work
+            return cmd_hook_write() if mode == "--hook" else cmd_hook_pbcopy()
+        except Exception as error:
+            print(f"factual-accuracy check skipped: {error}", file=sys.stderr)
+            return 0
     if mode == "--receipts":
         data = load_receipts()
         for k, v in sorted(data.items(), key=lambda x: x[1].get("at", ""), reverse=True):

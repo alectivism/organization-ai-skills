@@ -29,7 +29,7 @@ In the order they show up in the threads.
 
 The six above come from practitioners in the subreddit. Web write-ups aimed at
 non-technical users converge on a different and complementary four. Worth knowing
-because the org's staff are mostly in this second group.
+because most office staff are in this second group.
 
 1. **Terminology overload.** YAML front matter, regex, CSS snippets. All of it reads
    as "built for somebody else."
@@ -46,7 +46,7 @@ writeup (March 2026).
 **This setup already answers three of the four.** The script seeds a `Start here.md`
 orientation note, so nobody meets an empty vault. Teaching
 four things in a fixed order holds terminology down. And "ask two questions, set up
-one pattern, stop" in [[how-people-work]] is aimed squarely at configuring instead
+one pattern, stop" in `how-people-work.md` is aimed squarely at configuring instead
 of creating. The fourth, audience mismatch, is real and cannot be designed away:
 some people should be told this tool is not for them.
 
@@ -82,18 +82,17 @@ defensible in a way the branding is not.
 
 ## A shared vault is not everyone's notes merged
 
-Near-unanimous, and worth knowing because it is the objection the org's shared pages
-will attract: **"Your brain is not my brain, your knowledge and my knowledge do not
+Near-unanimous, and worth knowing because any shared company notes will meet this
+objection: **"Your brain is not my brain, your knowledge and my knowledge do not
 have the same links."**
 
 People are right to reject a merged personal vault, and nothing here asks them to
 accept one. Their vault is private, local, and structured however they like. Nothing in
 this skill copies their notes anywhere.
 
-The org has no shared company vault today. If a staff member pictures their notes
-landing in a company pool, correct it immediately. And if such a thing is ever built,
-describe it as a separate thing from a personal vault: blurring the two is what
-confused a room full of people on a recent all-hands call.
+If someone pictures their notes landing in a company pool, correct it immediately. If your
+organization does have shared pages, describe them as a separate thing from a personal
+vault, because mixing up the two confuses people.
 
 ## Plugins worth naming, and only these
 
@@ -165,12 +164,12 @@ read-only folders, concurrent-edit conflicts, no audit log, no SSO or offboardin
 
 **Treat that range as directional.** It comes from a single vendor blog selling an
 alternative, so it has an obvious incentive. The pattern technical teams use instead
-is a git repository with pull requests, which is what the org's shared pages already do.
+is a git repository with pull requests.
 
 ## Lines worth using, with attribution
 
 All from r/ObsidianMD unless noted. Attribution matters because these carry weight
-as practitioner quotes and lose it as assertions from the org.
+as practitioner quotes and lose it as claims of your own.
 
 - **"Focus on working IN Obsidian, not ON Obsidian."** ("Where can I find someone to
   help build a second brain")

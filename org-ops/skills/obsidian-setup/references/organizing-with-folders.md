@@ -11,9 +11,7 @@ Come back to this file when they have notes in and have used it a bit.
 
 ## The one question to ask
 
-People were asked on a recent all-hands call to come back with an answer to exactly this,
-so ask it
-directly:
+Ask it directly:
 
 > "Do you want one `Projects` folder with everything inside it, or each project as its
 > own folder at the top level?"
@@ -38,7 +36,7 @@ vault.py plan '<vault>'
 ```
 
 This proposes subfolders based on words that recur across filenames, and changes nothing.
-It groups by the earliest meaningful word, so "Ulta pricing questions" lands under `Ulta`
+It groups by the earliest meaningful word, so "Acme pricing questions" lands under `Acme`
 rather than `Pricing`, and it ignores generic words like *meeting*, *notes*, *call*,
 *draft*, and *agenda*, which describe what a note is rather than what it is about.
 
@@ -67,11 +65,11 @@ Depth of two is plenty. If a third level is tempting, the answer was search.
 
 ## Tags, if they ask
 
-**Most people never need these, and nothing in this skill leads with them.** Nobody in a
-room full of people mentioned tags once. Do not introduce them; answer if asked.
+**Most people never need these, and nothing in this skill leads with them.** Do not
+introduce them; answer if asked.
 
 The only thing a tag does that a folder cannot: mark something that cuts across folders.
-A note in `Ulta/` and a note in `Board/` can both be tagged `pricing`. If a proposed tag
+A note in `Acme/` and a note in `Board/` can both be tagged `pricing`. If a proposed tag
 would just duplicate the folder name, it earns nothing.
 
 Syntax, if it comes up. At the top of a note:

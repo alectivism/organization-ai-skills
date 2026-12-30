@@ -117,7 +117,7 @@ def slug_words(name):
     """Words in a filename, lowercased, punctuation gone, in original order.
 
     Two exclusions, both learned from real filenames:
-      - all-digit tokens: "POSSIBLE 2026" should group under Possible, not 2026
+      - all-digit tokens: "Summit 2026" should group under Summit, not 2026
       - GENERIC words: "Board meeting Jan" should group under Board, not Meeting
     """
     return [w for w in re.split(r"[^A-Za-z0-9]+", Path(name).stem.lower())
@@ -385,7 +385,7 @@ def propose(vault: Path):
     def rank(kv):
         word, files = kv
         # Biggest group wins. Then the word appearing earliest in the filenames,
-        # because people write "Ulta pricing questions", project first. Then
+        # because people write "Acme pricing questions", project first. Then
         # alphabetical, so `plan` and `organize` can never disagree (set
         # iteration order is not stable across processes).
         return (-len(files), sum(word_pos[word]) / len(word_pos[word]), word)

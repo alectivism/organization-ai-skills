@@ -48,6 +48,10 @@ Make these calls in one turn.
    beats inferring obligations from sent mail. If there is no store, skip it;
    do not offer to set one up mid-briefing. See `meeting-commitments`.
 
+If a source call fails, carry on with the ones that worked. Name the failed source at
+the top of the briefing and mark that section incomplete, so a gap does not read as
+"nothing new".
+
 **Two hard-won Outlook rules:** do not use `folderName: "Sent Items"`, because
 that lookup returns NOT_FOUND in live use even when the folder plainly exists;
 the `sender:` filter is reliable. And do not raise `limit` above 25 to catch a
