@@ -1,0 +1,11 @@
+{
+  "name": "org-build",
+  "description": "For people who build pages and tools with an agent: interface rules that keep a page from looking machine-made, with a fresh-eyes critic, and a generator for a skill that runs your app and captures proof that it works.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alec Foster",
+    "url": "https://github.com/alectivism"
+  },
+  "repository": "https://github.com/alectivism/organization-ai-skills",
+  "license": "MIT"
+}
